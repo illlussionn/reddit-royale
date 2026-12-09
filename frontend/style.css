@@ -318,3 +318,5 @@ table.pay.plain td { border-top-color: #333846; }
 .heat.pct .hdr small { color: var(--muted); font-size: 11px; }
 .heat.pct .hdr { word-break: normal; overflow-wrap: anywhere; }
 .heat.pct .hdr.row { flex-direction: column; align-items: flex-end; gap: 2px; }
+.harm-steps { max-width: 860px; margin: 0 0 32px; padding-left: 22px; line-height: 1.6; }
+.harm-steps li { margin-bottom: 12px; }
