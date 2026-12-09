@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Royale - Ставки йдуть за календарем NFL, відновлення - ні</title>
+<meta name="claude:search" content="Сайт у стилі казино з результатами дослідження спільнот про азартні ігри на Reddit. Відвідувач смикає важіль ігрового автомата, щоб отримати висновок, перевертає гральні карти з доказами й гортає неонове табло, стопки фішок і теплову карту. Темне зелене сукно, золото й неон, як у лендингу казино або інфографіці.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%B0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* ================== Reddit Royale — casino theme ================== */
+:root {
+  --felt: #0d4a37;
+  --felt-dark: #083325;
+  --night: #0b0f1a;
+  --night-2: #131a2b;
+  --gold: #f0c65a;
+  --gold-dark: #b8892a;
+  --cream: #f7f1e1;
+  --muted: #b9c2d3;
+  --red: #ff4d6a;
+  /* community colours (+ always labelled in text) */
+  --c-sports: #ff6b5a;
+  --c-recovery: #45d9ff;
+  --c-poker: #b88cff;
+  --c-general: #f0c65a;
+  --c-casino: #7ee08a;
+  --c-control: #9aa6bd;
+  --radius: 16px;
+  --display: 'Unbounded', 'Arial Black', sans-serif;
+  --text: 'Rubik', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--text);
+  color: var(--cream);
+  background: var(--night);
+  line-height: 1.5;
+}
+a { color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0 0 16px; }
+h2 { font-size: clamp(26px, 3.4vw, 42px); }
+h3 { font-size: 20px; margin-top: 40px; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(240,198,90,.18), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, var(--felt) 0%, var(--night) 70%);
+  overflow: hidden;
+}
+.bulbs {
+  position: absolute; inset: 18px;
+  border-radius: 28px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--gold) 0 4px, transparent 5px) 0 0 / 34px 34px repeat-x,
+    radial-gradient(circle, var(--gold) 0 4px, transparent 5px) 0 100% / 34px 34px repeat-x,
+    radial-gradient(circle, var(--gold) 0 4px, transparent 5px) 0 0 / 34px 34px repeat-y,
+    radial-gradient(circle, var(--gold) 0 4px, transparent 5px) 100% 0 / 34px 34px repeat-y;
+  filter: drop-shadow(0 0 6px var(--gold));
+  animation: bulbs 1.2s steps(2) infinite;
+}
+@keyframes bulbs { 50% { opacity: .45; } }
+
+.neon-sign {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(40px, 8vw, 104px);
+  letter-spacing: 4px;
+  margin: 0 0 24px;
+  color: #fff4f6;
+  text-shadow: 0 0 6px var(--red), 0 0 18px var(--red), 0 0 42px var(--red);
+  animation: flicker 6s infinite;
+}
+.neon-sign span { color: #fffbe8; text-shadow: 0 0 6px var(--gold), 0 0 18px var(--gold), 0 0 42px var(--gold); }
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: .55; }
+}
+.hero h1 { font-size: clamp(22px, 3vw, 36px); max-width: 900px; font-weight: 700; }
+.subtitle { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
+.team { color: var(--muted); margin: 28px 0; }
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.chip {
+  width: 150px; height: 150px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--chip, var(--red));
+  border: 8px dashed rgba(255,255,255,.85);
+  box-shadow: 0 0 0 6px var(--chip, var(--red)), 0 12px 30px rgba(0,0,0,.5);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  transition: transform .3s;
+}
+.chip:hover { transform: rotate(18deg) scale(1.05); }
+.chip b { font-family: var(--display); font-size: 22px; line-height: 1.1; }
+.chip small { font-size: 12px; line-height: 1.2; margin-top: 4px; }
+.chips.small .chip { width: 130px; height: 130px; }
+.chips.small .chip b { font-size: 20px; }
+
+.btn-gold {
+  display: inline-block; padding: 14px 30px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+  color: #241a05; font-weight: 700; text-decoration: none;
+  box-shadow: 0 6px 0 #6e5212, 0 10px 24px rgba(0,0,0,.4);
+}
+.btn-gold:active { transform: translateY(4px); box-shadow: 0 2px 0 #6e5212; }
+
+/* ---------- sections ---------- */
+.section { padding: 96px max(24px, calc((100vw - 1140px) / 2)); }
+.felt {
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,.06), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px),
+    var(--felt);
+}
+.dark { background: linear-gradient(180deg, var(--night), var(--night-2)); }
+.quiet { background: #1a1d24; color: #e6e8ec; }
+.eyebrow {
+  font-family: var(--display); font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 12px;
+}
+.quiet-eyebrow { color: #9aa6bd; }
+.lead { color: var(--muted); font-size: 18px; max-width: 760px; margin: 0 0 32px; }
+.quiet .lead { color: #b6bcc8; }
+.note { color: var(--muted); font-size: 14px; margin-top: 20px; }
+
+/* ---------- slot machine ---------- */
+.slot-wrap { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.cabinet {
+  background: linear-gradient(180deg, #c0182f, #7a0c1d);
+  border: 6px solid var(--gold);
+  border-radius: 28px 28px 18px 18px;
+  padding: 20px;
+  box-shadow: 0 0 40px rgba(255,77,106,.45), inset 0 0 30px rgba(0,0,0,.4);
+  width: 380px; max-width: 100%;
+}
+.cabinet-top {
+  font-family: var(--display); font-size: 16px; text-align: center; color: var(--gold);
+  text-shadow: 0 0 8px var(--gold); margin-bottom: 14px;
+}
+.reels { display: flex; gap: 10px; background: #111; padding: 10px; border-radius: 12px; }
+.reel {
+  flex: 1; height: 110px; overflow: hidden; border-radius: 8px;
+  background: linear-gradient(180deg, #ddd, #fff 30%, #fff 70%, #ddd);
+  position: relative;
+}
+.strip { display: flex; flex-direction: column; }
+.strip div { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+.spin-btn {
+  width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 12px;
+  font-family: var(--display); font-size: 18px; letter-spacing: 2px; cursor: pointer;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dark)); color: #2a1d05;
+  box-shadow: 0 5px 0 #6e5212;
+}
+.spin-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6e5212; }
+.spin-btn:disabled { opacity: .6; cursor: wait; }
+.lever {
+  background: none; border: none; cursor: pointer; height: 220px; width: 40px; position: relative;
+  transform-origin: 50% 100%; transition: transform .35s;
+}
+.lever .stick { position: absolute; left: 16px; top: 34px; width: 8px; height: 180px; background: linear-gradient(90deg, #888, #ddd, #888); border-radius: 4px; }
+.lever .knob { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8095, var(--red) 60%, #8a0f22); box-shadow: 0 0 14px var(--red); }
+.lever.pulled { transform: rotateX(60deg) translateY(30px); }
+.win-panel {
+  flex: 1; min-width: 280px;
+  background: rgba(0,0,0,.35); border: 2px solid var(--gold); border-radius: var(--radius);
+  padding: 28px; min-height: 260px;
+}
+.win-empty { color: var(--muted); }
+.win-panel .big { font-family: var(--display); font-size: 44px; color: var(--gold); text-shadow: 0 0 14px rgba(240,198,90,.6); margin: 4px 0 8px; }
+.win-panel h3 { margin: 0 0 8px; }
+.win-panel ul { padding-left: 20px; color: var(--muted); margin: 12px 0 0; }
+.win-flash { animation: winflash .9s ease-out; }
+@keyframes winflash { 0% { box-shadow: 0 0 0 0 var(--gold); } 40% { box-shadow: 0 0 60px 10px var(--gold); } 100% { box-shadow: none; } }
+
+/* ---------- playing cards ---------- */
+.hand { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; perspective: 1400px; }
+.card {
+  width: 210px; height: 396px; position: relative; cursor: pointer;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1);
+  border: none; background: none; padding: 0; font: inherit; color: inherit;
+}
+.card:nth-child(odd) { transform: rotate(-3deg); }
+.card:nth-child(even) { transform: rotate(3deg); }
+.card:hover { transform: translateY(-14px) rotate(0); }
+.card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden;
+  padding: 16px; display: flex; flex-direction: column; text-align: left;
+  box-shadow: 0 14px 30px rgba(0,0,0,.5);
+}
+.front { background: #fbf8f0; color: #1b1b24; border: 2px solid #ddd2b4; }
+.front .corner { font-family: var(--display); font-size: 22px; }
+.front .corner.red { color: #c8102e; }
+.front .sym { font-size: 64px; text-align: center; margin: 14px 0 6px; }
+.front .num { font-family: var(--display); font-size: 22px; text-align: center; color: #0d4a37; }
+.front .ttl { font-size: 14px; font-weight: 700; text-align: center; margin-top: 8px; }
+.back {
+  transform: rotateY(180deg);
+  background: repeating-linear-gradient(45deg, #7a0c1d 0 8px, #9c1428 8px 16px);
+  border: 4px solid #fbf8f0; color: #fff; overflow: auto; padding: 6px;
+}
+.back .inner { background: rgba(0,0,0,.72); border-radius: 8px; padding: 10px; font-size: 12px; line-height: 1.35; min-height: 100%; }
+.back .inner b { display: block; font-size: 14px; line-height: 1.25; margin-bottom: 6px; color: var(--gold); }
+.back .inner p { margin: 0; }
+.back ul { padding-left: 14px; margin: 8px 0 0; }
+.back li { margin-bottom: 4px; }
+
+/* ---------- sunday board ---------- */
+.board { background: #050806; border: 4px solid #2b2b2b; border-radius: var(--radius); padding: 24px; box-shadow: inset 0 0 40px rgba(0,0,0,.8); }
+.board svg { width: 100%; height: auto; display: block; }
+.board text { font-family: var(--text); fill: #e8ffe8; }
+.board .led { font-family: var(--display); }
+
+/* ---------- chip stacks ---------- */
+.stacks { display: flex; gap: 28px; align-items: flex-end; justify-content: center; height: 340px; position: relative; margin-bottom: 40px; padding-top: 30px; }
+.stack { display: flex; flex-direction: column-reverse; align-items: center; width: 120px; }
+.stack .disc { width: 88px; height: 12px; border-radius: 50%; background: var(--chip); border: 2px dashed rgba(255,255,255,.7); margin-top: -2px; box-shadow: 0 2px 0 rgba(0,0,0,.35); animation: drop .5s backwards; }
+@keyframes drop { from { transform: translateY(-160px); opacity: 0; } }
+.stack .val { font-family: var(--display); font-size: 22px; margin-bottom: 8px; }
+.stack .lbl { font-size: 14px; color: var(--muted); text-align: center; height: 40px; margin-top: 10px; order: -1; }
+.baseline { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--gold); }
+.baseline span { position: absolute; right: 0; top: -24px; font-size: 13px; color: var(--gold); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }
+table.pay { border-collapse: collapse; width: 100%; background: rgba(0,0,0,.3); border: 2px solid var(--gold); border-radius: 12px; overflow: hidden; }
+table.pay th { font-family: var(--display); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #241a05; background: var(--gold); padding: 12px; text-align: left; }
+table.pay td { padding: 12px; border-top: 1px solid rgba(240,198,90,.25); }
+table.pay td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.pay.plain { border-color: #444a57; }
+table.pay.plain th { background: #2c3140; color: #e6e8ec; }
+table.pay.plain td { border-top-color: #333846; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+/* ---------- jackpots ---------- */
+.jackpots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.jackpot { background: #111; border: 4px solid var(--gold); border-radius: var(--radius); padding: 28px; text-align: center; box-shadow: 0 0 30px rgba(240,198,90,.25); }
+.jackpot .counter { font-family: var(--display); font-size: clamp(48px, 7vw, 80px); color: var(--jc); text-shadow: 0 0 18px var(--jc); }
+.jackpot .who { font-size: 18px; margin-top: 6px; }
+.jackpot .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.jackpot .meter { height: 12px; background: #2a2a2a; border-radius: 6px; margin-top: 16px; overflow: hidden; }
+.jackpot .meter i { display: block; height: 100%; background: var(--jc); width: 0; transition: width 1.6s ease-out; }
+
+/* ---------- heatmap ---------- */
+.heat { display: grid; gap: 6px; margin-bottom: 36px; overflow-x: auto; }
+.heat .cell { padding: 14px 8px; border-radius: 8px; text-align: center; font-variant-numeric: tabular-nums; min-width: 90px; }
+.heat .cell b { display: block; font-family: var(--display); font-size: 18px; }
+.heat .cell small { font-size: 12px; opacity: .85; }
+.heat .hdr { font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; }
+.heat .hdr.row { justify-content: flex-end; text-align: right; }
+.heat .diag { background: repeating-linear-gradient(45deg, #222 0 6px, #1a1a1a 6px 12px); }
+
+/* ---------- bars ---------- */
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar { display: grid; grid-template-columns: 170px 1fr 70px; gap: 12px; align-items: center; }
+.bar .track { height: 22px; background: rgba(0,0,0,.35); border-radius: 11px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 11px; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); width: 0; transition: width 1.2s ease-out; }
+.bar .pct { font-family: var(--display); font-size: 15px; text-align: right; }
+
+/* ---------- harm (calm) ---------- */
+.harm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 32px; }
+.harm-card { background: #232733; border-radius: 12px; padding: 24px; border-left: 6px solid #9aa6bd; }
+.harm-card .hv { font-family: var(--display); font-size: 40px; }
+.harm-card .hl { color: #b6bcc8; }
+
+/* ---------- rules ---------- */
+.rules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.rules li { background: var(--night-2); border: 1px solid rgba(240,198,90,.35); border-radius: 12px; padding: 18px 18px 18px 56px; position: relative; color: var(--muted); }
+.rules li::before { content: attr(data-n); position: absolute; left: 16px; top: 16px; font-family: var(--display); color: var(--gold); font-size: 18px; }
+
+
+/* ---------- future work ---------- */
+.future { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.bet { position: relative; background: rgba(0,0,0,.35); border: 2px solid var(--gold); border-radius: var(--radius); padding: 24px 20px 20px; transition: transform .3s, box-shadow .3s; }
+.bet:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(240,198,90,.3); }
+.bet-chip { position: absolute; top: -18px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--red); border: 4px dashed rgba(255,255,255,.85); color: #fff; font-family: var(--display); font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.bet-icon { font-size: 34px; margin-bottom: 8px; }
+.bet h3 { font-size: 17px; margin: 0 0 8px; }
+.bet p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* ---------- footer ---------- */
+.footer { text-align: center; padding: 64px 24px; background: #05070c; color: var(--muted); }
+.neon-small { font-family: var(--display); font-size: 22px; color: #fff; text-shadow: 0 0 8px var(--red), 0 0 20px var(--red); }
+.help { max-width: 640px; margin: 24px auto 0; font-size: 14px; }
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .chip { width: 120px; height: 120px; }
+  .chip b { font-size: 17px; }
+  .lever { display: none; }
+  .bar { grid-template-columns: 110px 1fr 56px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="bulbs" aria-hidden="true"></div>
+  <p class="neon-sign" aria-label="Reddit Royale">REDDIT <span>ROYALE</span></p>
+  <h1 id="title">Ставки йдуть за календарем NFL, відновлення - ні</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <div class="chips" id="chips"></div>
+  <p class="team" id="team"></p>
+  <a class="btn-gold" href="#slots">До автомата</a>
+</header>
+
+<main>
+
+<!-- ============ SLOT MACHINE ============ -->
+<section id="slots" class="section felt">
+  <p class="eyebrow">Автомат інсайтів</p>
+  <h2>Смикніть важіль - отримайте висновок</h2>
+  <div class="slot-wrap">
+    <div class="cabinet">
+      <div class="cabinet-top">JACKPOT · 5 ІНСАЙТІВ</div>
+      <div class="reels" id="reels">
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+      </div>
+      <button class="spin-btn" id="spinBtn">КРУТИТИ</button>
+    </div>
+    <button class="lever" id="lever" aria-label="Смикнути важіль"><span class="knob"></span><span class="stick"></span></button>
+    <div class="win-panel" id="winPanel" aria-live="polite">
+      <p class="win-empty">Автомат чекає. Кожен виграш - один із п’яти висновків звіту з доказами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section id="cards" class="section dark">
+  <p class="eyebrow">Карти на стіл</p>
+  <h2>П’ять висновків - п’ять карт</h2>
+  <p class="lead">Натисніть на карту, щоб перевернути її й побачити докази.</p>
+  <div class="hand" id="hand"></div>
+</section>
+
+<!-- ============ SUNDAY BOARD ============ -->
+<section id="sunday" class="section felt">
+  <p class="eyebrow">Табло коефіцієнтів</p>
+  <h2>Неділя: коментарі в неділю / в інші дні</h2>
+  <p class="lead">Точка - оцінка, вуса - 95% довірчий інтервал (блоковий бутстреп за днями). Лінія 1,0 - «неділя як усі дні».</p>
+  <div class="board" id="sundayBoard"></div>
+  <p class="note">Вересень 2024: 5 неділь проти 24 інших днів, дні за східним часом США. Для покеру інтервал у звіті не наведено.</p>
+</section>
+
+<!-- ============ NIGHT ============ -->
+<section id="night" class="section dark">
+  <p class="eyebrow">Нічна зміна · вересень 2024</p>
+  <h2>Хто пише, коли казино спить</h2>
+  <p class="lead" id="nightLead"></p>
+  <div class="stacks" id="stacks"></div>
+  <div class="table-wrap"><table class="pay" id="hourlyTable"></table></div>
+</section>
+
+<!-- ============ REPLIES ============ -->
+<section id="replies" class="section felt">
+  <p class="eyebrow">Джекпот уваги · вересень 2024</p>
+  <h2>Скільки дописів отримують відповідь за 24 години</h2>
+  <div class="jackpots" id="jackpots"></div>
+  <p class="note" id="repliesNote"></p>
+</section>
+
+<!-- ============ OVERLAP ============ -->
+<section id="overlap" class="section dark">
+  <p class="eyebrow">Зали не перетинаються · вересень 2024</p>
+  <h2>Хто ходить до сусіднього залу</h2>
+  <p class="lead">Ліфт перетину авторів: 1 - як за випадковості, менше 1 - зали уникають одне одного. У дужках - кількість спільних акаунтів (із 3+ записами).</p>
+  <div class="heat" id="heat"></div>
+  <div class="chips small" id="concChips"></div>
+</section>
+
+<!-- ============ PAY TABLE ============ -->
+<section id="paytable" class="section felt">
+  <p class="eyebrow">Таблиця виплат · вересень 2024</p>
+  <h2>Сім сабреддитів, п’ять залів</h2>
+  <div class="table-wrap"><table class="pay" id="commTable"></table></div>
+  <h3>Частка видалених дописів</h3>
+  <div class="bars" id="removedBars"></div>
+</section>
+
+<!-- ============ SIX MONTHS (lab 3) ============ -->
+<section id="sixmonths" class="section dark">
+  <p class="eyebrow">Шість місяців · травень–жовтень 2024</p>
+  <h2>За пів року в кожного залу свій сезон</h2>
+  <p class="lead" id="sixLead"></p>
+  <div class="table-wrap"><table class="pay" id="sixTypes"></table></div>
+  <h3>Що змінилося за пів року</h3>
+  <ul class="rules" id="sixSeason"></ul>
+  <h3>Коли пишуть: дні тижня</h3>
+  <div class="bars" id="sixWeekday"></div>
+  <p class="note" id="sixWeekdayNote"></p>
+  <h3>Які дописи в кожному залі</h3>
+  <div class="table-wrap"><table class="pay" id="sixPosts"></table></div>
+  <h3>Чи тримаються вересневі висновки на шести місяцях</h3>
+  <div class="table-wrap"><table class="pay" id="sixRepl"></table></div>
+  <p class="note">Години у лаб 3 - за UTC, у тестах - за східним часом США, тому порівнюємо напрямок і порядок величин, а не точні значення.</p>
+  <div class="chips small" id="sixChips" style="margin-top:40px"></div>
+</section>
+
+<!-- ============ HARM (quiet) ============ -->
+<section id="harm" class="section quiet">
+  <p class="eyebrow quiet-eyebrow">Тут не грають · вересень 2024</p>
+  <h2>Розкриття шкоди від гемблінгу</h2>
+  <p class="lead">Частка дописів, у яких людина описує шкоду: зриви, борги, втрату контролю. Оцінка перезважена з 300 дописів, розмічених вручну.</p>
+  <div class="harm-grid" id="harmGrid"></div>
+  <div class="table-wrap"><table class="pay plain" id="valTable"></table></div>
+  <p class="note" id="harmNote"></p>
+</section>
+
+<!-- ============ HOUSE RULES ============ -->
+<section id="rules" class="section dark">
+  <p class="eyebrow">Правила закладу</p>
+  <h2>Що ці дані можуть і чого не можуть сказати</h2>
+  <ul class="rules" id="rulesList"></ul>
+</section>
+
+<!-- ============ FUTURE ============ -->
+<section id="future" class="section felt">
+  <p class="eyebrow">Наступна роздача</p>
+  <h2>Як покращити проєкт</h2>
+  <p class="lead">Що ми зробили б далі, щоб висновки стали сильнішими.</p>
+  <div class="future" id="futureList"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="neon-small">У казино виграє заклад. У дослідженні - перевірка.</p>
+  <p id="footerMeta"></p>
+  <p class="links"><a id="repoLink" href="#" target="_blank" rel="noopener">Репозиторій GitHub</a> · <a id="dataLink" href="#" target="_blank" rel="noopener">Датасет</a></p>
+  <p class="help">Якщо азартні ігри стали для вас проблемою - звернення по допомогу працює. Поговоріть із близькими або фахівцем.</p>
+</footer>
+
+<script>
+window.REPORT_DATA = {"meta":{"title":"Ставки йдуть за календарем NFL, відновлення - ні","subtitle":"Дві спільноти про азартні ігри на Reddit, травень–жовтень 2024","team":"Команда 9 · Поліна Губанова, Георгій Зубенко","course":"Обчислювальне суспільствознавство, НаУКМА","source":"Pushshift Reddit dump; звіт 4_9","repo":"https://github.com/illlussionn/H2_team_9","dataset":"https://drive.google.com/drive/folders/1n7J9kGZe72Zn0EKWYVUor6v2gV3BteAj"},"totals":{"records":229258,"posts":22652,"comments":206606,"accounts":35766,"subreddits":7,"level_b_posts":188353,"level_b_comments":1272216,"missing_comments_share":31.9},"communities":[{"type":"Спортивні ставки","key":"sports","subreddits":["r/sportsbook","r/sportsbetting"],"posts":16642,"comments":150318,"comments_per_post":9.03,"authors":23854,"removed_share":9.6,"share_of_records":72.8},{"type":"Відновлення","key":"recovery","subreddits":["r/problemgambling"],"posts":1127,"comments":6032,"comments_per_post":5.35,"authors":1436,"removed_share":35.9,"share_of_records":3.1},{"type":"Покер","key":"poker","subreddits":["r/poker"],"posts":2409,"comments":39465,"comments_per_post":16.38,"authors":8146,"removed_share":11.5,"share_of_records":18.3},{"type":"Загальний гемблінг","key":"general","subreddits":["r/gambling"],"posts":1659,"comments":10574,"comments_per_post":6.37,"authors":2990,"removed_share":54.0,"share_of_records":5.3},{"type":"Казино / слоти","key":"casino","subreddits":["r/Casino","r/slots"],"posts":815,"comments":217,"comments_per_post":0.27,"authors":381,"removed_share":67.4,"share_of_records":0.5}],"subreddits":[{"name":"r/sportsbook","type":"sports","posts":2423,"comments":92458,"not_removed":1926,"removed_by_mod":337,"removed":497,"removed_share":20.5},{"name":"r/sportsbetting","type":"sports","posts":14219,"comments":57860,"not_removed":13126,"removed_by_mod":822,"removed":1093,"removed_share":7.7},{"name":"r/poker","type":"poker","posts":2409,"comments":39465,"not_removed":2131,"removed_by_mod":48,"removed":278,"removed_share":11.5},{"name":"r/gambling","type":"general","posts":1659,"comments":10574,"not_removed":763,"removed_by_mod":723,"removed":896,"removed_share":54.0},{"name":"r/problemgambling","type":"recovery","posts":1127,"comments":6032,"not_removed":722,"removed_by_mod":0,"removed":405,"removed_share":35.9},{"name":"r/Casino","type":"casino","posts":747,"comments":186,"not_removed":213,"removed_by_mod":0,"removed":534,"removed_share":71.5},{"name":"r/slots","type":"casino","posts":68,"comments":31,"not_removed":53,"removed_by_mod":0,"removed":15,"removed_share":22.1}],"sunday_ratio":[{"label":"Спортивні ставки","key":"sports","value":1.3,"lo":1.13,"hi":1.46},{"label":"Контроль без ставок","key":"control","value":0.88,"lo":0.83,"hi":0.96},{"label":"Відновлення","key":"recovery","value":0.78,"lo":0.63,"hi":0.95},{"label":"Покер","key":"poker","value":0.89,"lo":null,"hi":null},{"label":"Контраст ставки / контроль","key":"contrast","value":1.47,"lo":1.27,"hi":1.69}],"night_share":{"window":"01:00–06:59 за східним часом США","uniform_baseline":25.0,"values":[{"label":"Спортивні ставки","key":"sports","value":8.4},{"label":"Покер","key":"poker","value":14.2},{"label":"Загальний гемблінг","key":"general","value":16.4},{"label":"Відновлення","key":"recovery","value":20.0}]},"hourly":[{"key":"sports","label":"Спортивні ставки","comments":145967,"peak_hour":"21:00","peak_share":6.83,"min_hour":"5:00","min_share":0.89,"swing":7.7,"top_level_share":48.1,"by_op_share":9.7},{"key":"recovery","label":"Відновлення","comments":5893,"peak_hour":"12:00","peak_share":5.75,"min_hour":"2:00","min_share":2.82,"swing":2.0,"top_level_share":63.1,"by_op_share":16.3},{"key":"poker","label":"Покер","comments":38403,"peak_hour":"15:00","peak_share":6.01,"min_hour":"5:00","min_share":1.68,"swing":3.6,"top_level_share":46.6,"by_op_share":13.6},{"key":"general","label":"Загальний гемблінг","comments":10249,"peak_hour":"12:00","peak_share":5.61,"min_hour":"5:00","min_share":2.4,"swing":2.3,"top_level_share":57.3,"by_op_share":18.0}],"replies":{"sports":{"answered_24h":50.6,"median_minutes":14,"text_share":41.7,"median_text_chars":95},"recovery":{"answered_24h":79.8,"median_minutes":29,"text_share":79.4,"median_text_chars":499},"difference_pp":29.2,"difference_lo":26.1,"difference_hi":32.2,"odds_ratio":3.86,"odds_ratio_lo":3.18,"odds_ratio_hi":4.67,"per_subreddit":{"r/sportsbook":65.4,"r/sportsbetting":48.3},"cliffs_delta":0.74},"overlap":{"types":["Спортивні ставки","Відновлення","Покер","Загальний гемблінг","Казино / слоти"],"lift":[[null,0.15,0.09,0.39,0.23],[0.15,null,0.17,1.6,0.21],[0.09,0.17,null,0.67,0.6],[0.39,1.6,0.67,null,7.25],[0.23,0.21,0.6,7.25,null]],"shared":[[null,62,205,326,18],[62,null,23,80,1],[205,23,null,178,15],[326,80,178,null,67],[18,1,15,67,null]],"single_type_share":97.3,"null_model_share":60.7,"single_type_share_3plus":94.3,"note":"Ліфт для акаунтів із щонайменше трьома записами; 1 = як за випадковості"},"concentration":{"top1":24.6,"top10":62.3,"gini":0.7,"one_record_accounts":44.2},"harm":{"recovery":{"value":83.3,"lo":74.4,"hi":90.5},"general":{"value":3.0,"lo":1.1,"hi":7.0},"other":{"value":0.54},"validation":[{"stratum":"Відновлення","labelled":70,"flagged":573,"precision":0.92,"recall":0.56},{"stratum":"Загальний гемблінг","labelled":100,"flagged":48,"precision":0.38,"recall":0.45},{"stratum":"Усі інші","labelled":130,"flagged":57,"precision":0.18,"recall":0.31},{"stratum":"Усі дописи","labelled":300,"flagged":678,"precision":0.82,"recall":0.51}],"annotator_note":"Один анотатор (ШІ-модель); людська перевірка очікується"},"insights":[{"id":1,"card":"A♠","symbol":"🏈","title":"Ставки йдуть за календарем NFL","headline":"1.30×","text":"У неділю коментарів у спортивних ставках у 1.30 раза більше, ніж в інші дні. Контроль без ставок у неділю тихіший: 0.88×.","evidence":["95% ДІ 1.13–1.46 (блоковий бутстреп за днями)","20 000 випадкових «псевдонеділь»: p = 0.003, після Бонферроні 0.016","Без топ-20 акаунтів 1.30; лише сезонні неділі 1.38","За 6 місяців (лаб 3): r/sportsbook +35–40% зі стартом NFL, r/sportsbetting ≈×3"]},{"id":2,"card":"K♥","symbol":"🌙","title":"Відновлення не спить за годинником","headline":"20.0% vs 8.4%","text":"Коментарі з 1 до 7 ранку ET: відновлення проти спортивних ставок. Ставки мають вечірній пік о 21:00 і розмах 7.7×, відновлення - 2.0×.","evidence":["Різниця 11.6 в.п., 95% ДІ 9.6–13.7","Рівномірно було б 25% - висновок відносний","Без топ-20 акаунтів розмах 7.2×"]},{"id":3,"card":"Q♦","symbol":"💬","title":"На відновлення відповідають частіше","headline":"79.8% vs 50.6%","text":"Частка дописів, що отримали відповідь іншого акаунта за 24 години. Дописи відновлення довші: медіана 499 символів проти 95.","evidence":["+29.2 в.п. (26.1–32.2), відношення шансів 3.86 (3.18–4.67)","Кожен спортивний сабреддит окремо: 65.4% і 48.3% - не парадокс Сімпсона","Дельта Кліффа для довжини 0.74","За 6 місяців (лаб 3): медіана відповіді 12 хв у ставках, 53 хв у відновленні; дописи 76 проти 444 символів"]},{"id":4,"card":"J♣","symbol":"🧩","title":"Дві аудиторії майже не перетинаються","headline":"97.3%","text":"акаунтів пишуть лише в одному типі спільноти. Якби мітки були випадкові - 60.7%. Беттор пише у відновленні в 0.15 від випадкового рівня.","evidence":["Нуль-модель: 200 перемішувань міток (60.4–61.0)","Ліфт між ставками й відновленням 0.15 (0.11–0.18), 62 спільні акаунти","Топ-10% акаунтів пишуть 62.3% записів, Джині 0.70","За 6 місяців (лаб 3) форма та сама: топ-10% пишуть 72% записів"]},{"id":5,"card":"10♠","symbol":"🩹","title":"Розкриття шкоди сидить у відновленні","headline":"≈83% vs 3%","text":"Дописи, що описують шкоду від гемблінгу: відновлення проти загального гемблінгу; в інших спільнотах - 0.54%.","evidence":["ДІ 74.4–90.5 і 1.1–7.0, перезважено з 300 ручних міток","Правило за ключовими словами: точність 0.82, повнота 0.51"]}],"limitations":["Години - за східним часом США; «ніч» може бути ранком в інших поясах","Бачимо лише тих, хто пише на Reddit","Усе спостережне - без причинності"],"six_months":{"source":"Звіт лаб 3 (3_9): дописи й коментарі травня–жовтня 2024 після прибирання 23 сторонніх спільнот","gap_note":"Коментарів за 22–30 вересня у файлі лаб 3 немає (файл обривався 21.09), тому коментарі тут - нижня межа. Повний вересень є лише на рівні тестів (лаб 4).","communities":1706,"noise_removed":23,"posts":188353,"comments":1272216,"records":1460569,"authors":134339,"types":[{"key":"sports","label":"Спортивні ставки","communities":126,"posts":90660,"comments":766406},{"key":"poker","label":"Покер","communities":263,"posts":36020,"comments":321623},{"key":"casino","label":"Казино / слоти","communities":810,"posts":32925,"comments":67222},{"key":"general","label":"Загальний гемблінг","communities":173,"posts":16188,"comments":74441},{"key":"recovery","label":"Відновлення / підтримка","communities":12,"posts":9831,"comments":42215},{"key":"control","label":"Сторінки профілів","communities":322,"posts":2729,"comments":309}],"weekday":{"labels":["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],"values":[12.9,14.8,15.2,15.2,14.5,13.7,13.7],"note":"Частка коментарів за днем тижня, усі типи разом, дні за UTC. Загального недільного піку немає: він є лише у спортивних ставках (вересневий тест, 1,30×)."},"posts_by_type":[{"key":"recovery","label":"Відновлення","median_text":444,"no_text":10,"median_score":3,"median_comments":2},{"key":"poker","label":"Покер","median_text":255,"no_text":43,"median_score":1,"median_comments":1},{"key":"casino","label":"Казино / слоти","median_text":134,"no_text":32,"median_score":1,"median_comments":0},{"key":"sports","label":"Спортивні ставки","median_text":76,"no_text":48,"median_score":1,"median_comments":1},{"key":"general","label":"Загальний гемблінг","median_text":26,"no_text":21,"median_score":1,"median_comments":1}],"seasonality":[["r/sportsbook","≈17–19 тис. коментарів на тиждень до середини серпня, ≈25 тис. зі стартом NFL (+35–40%)"],["r/sportsbetting","≈6–7 тис. коментарів на тиждень у липні, ≈20 тис. у середині жовтня (≈×3)"],["r/problemgambling","рівно 1,0–1,2 тис. дописів на місяць, без сезону"],["Покер","2 130 коментарів на добу під час Всесвітньої серії покеру, 1 795 у серпні (−16%)"],["Казино / слоти","−53% дописів на тиждень (перші 4 тижні проти останніх 4); модерація пояснює лише ≈4 в.п."],["Увесь набір","6 958 коментарів на добу в серпні, 8 267 у жовтні (+19%); дописів 902 на добу в липні, 1 145 у жовтні"],["Теми","слова про NFL - у 5% дописів спортивних ставок у серпні й 7% у жовтні; пік 13,6% у тиждень 2 вересня"],["Відновлення ширше","r/GamblingAddiction: перший допис 6 серпня, увесь ріст групи відновлення з серпня - від неї"]],"replication":[["Добова хвиля спортивних ставок","розмах 7,7×; пік 21–22 ET","пік 01–02 UTC (≈21–22 ET), провал ≈1% коментарів на годину о 09 UTC проти 2,3–2,9% в інших","так"],["Добова хвиля відновлення","розмах 2,0×; найрівніша","найрівніша: 2,7–5,2% коментарів на годину","так"],["Час до першої відповіді (медіана)","14 хв ставки, 29 хв відновлення","12 хв ставки, 53 хв відновлення","напрямок так"],["Довжина дописів","95 проти 499 символів","76 проти 444 символів; без тексту 48% проти 10%","так"],["Перетин аудиторій","ліфт між ставками й відновленням 0,15","лише 4–5% авторів r/problemgambling писали у спортивних ставках, 10% - у r/gambling","так"],["Концентрація","топ-1% 24,6%, топ-10% 62,3%","топ-1% 33%, топ-10% 72% (134 339 авторів)","форма та сама"],["Недільний пік","1,30× лише у ставках; контроль 0,88×","у всьому наборі найтихіші понеділок і вихідні, найактивніші вівторок–четвер","так"],["Боти й повтори","sbpotdbot: 27% дописів r/sportsbook","sbpotdbot: 8 405 записів; 10,8% дописів - шаблони (4,9% у відновленні)","так"]],"concentration":{"top1":33,"top10":72,"one_record":41.2,"new_authors_share":"46–49%"}},"future":[{"icon":"📅","title":"Повні записи за всі шість місяців","text":"Зібрати травень–жовтень на рівні записів для тих самих 7 сабреддитів і повторити всі тести. Неділі травня–серпня, до сезону NFL, стануть природним контролем для недільного ефекту."},{"icon":"🏈","title":"Наступний сезон NFL","text":"Перевірити, чи повториться недільний пульс і осінній ріст спортивних ставок у 2025 році, а не лише в одному сезоні."},{"icon":"🎓","title":"Суботи й студентський футбол","text":"Окремо порівняти суботи, коли грає університетський футбол, щоб відрізнити «футбольний» ефект від ефекту вихідних."},{"icon":"✍️","title":"Людська розмітка й класифікатор","text":"Двоє людей розмічають дописи, рахуємо каппу Коена. На цих мітках навчаємо класифікатор, який знайде другу половину дописів зі шкодою, яку пропускає правило."},{"icon":"🕸️","title":"Мережа авторів і сабреддитів","text":"Побудувати двочасткову мережу автор–сабреддит і з’ясувати, хто ці 80 спільних акаунтів між r/gambling і r/problemgambling і чи переходять люди між спільнотами з часом."},{"icon":"💬","title":"Які дописи чекають відповіді","text":"Розділити дописи спортивних ставок на ті, що запрошують до розмови, і ті, що ніколи цього не робили (боти, шаблони, прогнози)."},{"icon":"🌍","title":"Ніч чи часові пояси","text":"Знайти сигнали часового поясу авторів, щоб зрозуміти, чи спільнота відновлення справді пише вночі, чи просто живе в інших поясах."},{"icon":"🔍","title":"Модерація й нові спільноти","text":"З’ясувати, чому видалення в r/problemgambling приписуються системам Reddit, і що сталося з r/GamblingAddiction у серпні."}]};
+</script>
+<script>
+/* Reddit Royale - фронтенд. Дані: GET /api/all, або window.REPORT_DATA (статична версія). */
+(() => {
+  'use strict';
+
+  const COLORS = {
+    sports: 'var(--c-sports)', recovery: 'var(--c-recovery)', poker: 'var(--c-poker)',
+    general: 'var(--c-general)', casino: 'var(--c-casino)', control: 'var(--c-control)',
+    contrast: 'var(--gold)'
+  };
+  const fmt = (n, d = 0) => Number(n).toLocaleString('uk-UA', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs = {}, html = '') => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v);
+    }
+    if (html) e.innerHTML = html;
+    return e;
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let DATA = null;
+  let API = true;
+
+  async function loadData() {
+    try {
+      const r = await fetch('/api/all', { headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } catch (e) {
+      API = false;
+      if (window.REPORT_DATA) return window.REPORT_DATA;
+      throw new Error('Немає даних: запустіть backend/app.py або додайте data.js');
+    }
+  }
+
+  /* ---------------- hero ---------------- */
+  function renderHero(d) {
+    $('subtitle').textContent = d.meta.subtitle;
+    $('team').textContent = `${d.meta.team} · ${d.meta.course}`;
+    const t = d.totals;
+    const six = d.six_months || {};
+    const chips = [
+      [fmt(six.records ?? t.records), 'записів, травень–жовтень 2024', '#c8102e'],
+      [fmt(six.authors ?? t.accounts), 'авторів за 6 місяців', '#1f5fbf'],
+      [fmt(t.records), 'повних записів за вересень - для тестів', '#6b2fa8'],
+      [t.subreddits, 'сабреддитів у тестах', '#0d7a4f'],
+      [`${fmt(t.missing_comments_share, 1)}%`, 'коментарів бракувало у старому файлі', '#111']
+    ];
+    const box = $('chips');
+    chips.forEach(([v, l, c]) => box.append(el('div', { class: 'chip', style: `--chip:${c}` }, `<b>${v}</b><small>${l}</small>`)));
+  }
+
+  /* ---------------- slot machine ---------------- */
+  const SYMBOLS = ['🏈', '🌙', '💬', '🧩', '🩹', '🍒', '7️⃣', '💎'];
+  const REEL_H = 110;
+
+  function initSlots(d) {
+    const strips = [...document.querySelectorAll('#reels .strip')];
+    strips.forEach((s, i) => { s.innerHTML = `<div>${SYMBOLS[i]}</div>`; });
+
+    const spin = async () => {
+      const btn = $('spinBtn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      $('lever').classList.add('pulled');
+      setTimeout(() => $('lever').classList.remove('pulled'), 400);
+
+      let result;
+      if (API) {
+        try { result = await (await fetch('/api/spin')).json(); } catch { API = false; }
+      }
+      if (!result) {
+        const ins = d.insights[Math.floor(Math.random() * d.insights.length)];
+        result = { reels: [ins.symbol, ins.symbol, ins.symbol], insight: ins };
+      }
+
+      const runs = strips.map((s, i) => new Promise((done) => {
+        const n = 18 + i * 6;
+        const seq = Array.from({ length: n }, () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+        seq.push(result.reels[i]);
+        s.style.transition = 'none';
+        s.style.transform = 'translateY(0)';
+        s.innerHTML = seq.map((x) => `<div>${x}</div>`).join('');
+        void s.offsetHeight; // reflow
+        const dur = 1.2 + i * 0.45;
+        s.style.transition = `transform ${dur}s cubic-bezier(.15,.85,.25,1.04)`;
+        s.style.transform = `translateY(-${(seq.length - 1) * REEL_H}px)`;
+        setTimeout(() => {
+          s.style.transition = 'none';
+          s.innerHTML = `<div>${result.reels[i]}</div>`;
+          s.style.transform = 'translateY(0)';
+          done();
+        }, dur * 1000 + 50);
+      }));
+      await Promise.all(runs);
+      showWin(result.insight);
+      btn.disabled = false;
+    };
+    $('spinBtn').addEventListener('click', spin);
+    $('lever').addEventListener('click', spin);
+  }
+
+  function showWin(ins) {
+    const p = $('winPanel');
+    p.innerHTML = `
+      <p class="eyebrow">Виграш · інсайт ${ins.id} з 5</p>
+      <h3>${esc(ins.title)}</h3>
+      <p class="big">${esc(ins.headline)}</p>
+      <p>${esc(ins.text)}</p>
+      <ul>${ins.evidence.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`;
+    p.classList.remove('win-flash'); void p.offsetWidth; p.classList.add('win-flash');
+  }
+
+  /* ---------------- cards ---------------- */
+  function renderCards(d) {
+    const hand = $('hand');
+    d.insights.forEach((ins) => {
+      const red = /[♥♦]/.test(ins.card);
+      const card = el('button', { class: 'card', 'aria-pressed': 'false', 'aria-label': `Інсайт ${ins.id}: ${ins.title}. Натисніть, щоб перевернути` });
+      card.innerHTML = `
+        <div class="face front">
+          <span class="corner ${red ? 'red' : ''}">${ins.card}</span>
+          <div class="sym">${ins.symbol}</div>
+          <div class="num">${esc(ins.headline)}</div>
+          <div class="ttl">${esc(ins.title)}</div>
+        </div>
+        <div class="face back"><div class="inner">
+          <b>${esc(ins.title)}</b><p>${esc(ins.text)}</p>
+          <ul>${ins.evidence.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
+        </div></div>`;
+      card.addEventListener('click', () => {
+        const f = card.classList.toggle('flipped');
+        card.setAttribute('aria-pressed', String(f));
+      });
+      hand.append(card);
+    });
+  }
+
+  /* ---------------- sunday board (SVG) ---------------- */
+  function renderSunday(d) {
+    const rows = d.sunday_ratio;
+    const W = 1000, rowH = 64, top = 30, left = 290, right = 170;
+    const H = top + rows.length * rowH + 40;
+    const x0 = 0.5, x1 = 1.75;
+    const sx = (v) => left + (v - x0) / (x1 - x0) * (W - left - right);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Відношення коментарів у неділю до інших днів за типом спільноти">`;
+    for (let v = 0.5; v <= 1.7501; v += 0.25) {
+      svg += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 10}" y2="${H - 30}" stroke="#1d2a1d" stroke-width="1"/>`;
+      svg += `<text x="${sx(v)}" y="${H - 8}" text-anchor="middle" font-size="14" fill="#7f9a7f">${fmt(v, 2)}×</text>`;
+    }
+    svg += `<line x1="${sx(1)}" x2="${sx(1)}" y1="${top - 14}" y2="${H - 30}" stroke="#f0c65a" stroke-width="2" stroke-dasharray="6 5"/>`;
+    svg += `<text x="${sx(1) + 6}" y="${top - 16}" font-size="13" fill="#f0c65a">1,0 = як інші дні</text>`;
+    rows.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2;
+      const c = COLORS[r.key] || '#fff';
+      svg += `<text x="${left - 20}" y="${y + 5}" text-anchor="end" font-size="18">${esc(r.label)}</text>`;
+      if (r.lo != null) {
+        svg += `<line x1="${sx(r.lo)}" x2="${sx(r.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+      }
+      svg += `<circle cx="${sx(r.value)}" cy="${y}" r="11" fill="${c}" style="filter:drop-shadow(0 0 8px ${c})"/>`;
+      const ci = r.lo != null ? `ДІ ${fmt(r.lo, 2)}–${fmt(r.hi, 2)}` : 'ДІ не наведено';
+      svg += `<text class="led" x="${W - right + 24}" y="${y}" font-size="22" fill="${c}">${fmt(r.value, 2)}×</text>`;
+      svg += `<text x="${W - right + 24}" y="${y + 20}" font-size="13" fill="#9fb59f">${ci}</text>`;
+    });
+    svg += '</svg>';
+    $('sundayBoard').innerHTML = svg;
+  }
+
+  /* ---------------- chip stacks (night share) ---------------- */
+  function renderNight(d) {
+    const n = d.night_share;
+    $('nightLead').textContent = `Частка коментарів, написаних ${n.window}. Одна фішка = 1 відсоткового пункту. Пунктир - ${n.uniform_baseline}%, якби коментарі розподілялися по годинах рівномірно.`;
+    const box = $('stacks');
+    const PX = 10; // px per percentage point (disc 12px − 2px overlap)
+    n.values.forEach((v) => {
+      const s = el('div', { class: 'stack', style: `--chip:${COLORS[v.key]}` });
+      s.append(el('div', { class: 'lbl' }, esc(v.label)));
+      const discs = Math.round(v.value);
+      for (let i = 0; i < discs; i++) s.append(el('div', { class: 'disc', style: `animation-delay:${i * 40}ms` }));
+      s.append(el('div', { class: 'val', style: `color:${COLORS[v.key]}` }, `${fmt(v.value, 1)}%`));
+      box.append(s);
+    });
+    const base = el('div', { class: 'baseline', style: `bottom:${50 + n.uniform_baseline * PX}px` }, `<span>${n.uniform_baseline}% - рівномірно</span>`);
+    box.append(base);
+
+    const t = $('hourlyTable');
+    t.innerHTML = `<tr><th>Тип спільноти</th><th>Коментарів</th><th>Найактивніша година ET</th><th>Найтихіша година ET</th><th>Пік / мінімум</th></tr>` +
+      d.hourly.map((h) => `<tr><td><span class="dot" style="background:${COLORS[h.key]}"></span>${esc(h.label)}</td>
+        <td class="num">${fmt(h.comments)}</td><td>${h.peak_hour} (${fmt(h.peak_share, 2)}%)</td>
+        <td>${h.min_hour} (${fmt(h.min_share, 2)}%)</td><td class="num"><b>${fmt(h.swing, 1)}×</b></td></tr>`).join('');
+  }
+
+  /* ---------------- jackpots (replies) ---------------- */
+  function renderReplies(d) {
+    const r = d.replies;
+    const items = [
+      ['recovery', 'Відновлення', r.recovery],
+      ['sports', 'Спортивні ставки', r.sports]
+    ];
+    const box = $('jackpots');
+    items.forEach(([k, label, v]) => {
+      const j = el('div', { class: 'jackpot', style: `--jc:${COLORS[k]}` });
+      j.innerHTML = `<div class="counter" data-to="${v.answered_24h}">0%</div>
+        <div class="who">${label}</div>
+        <div class="sub">Медіана до першої відповіді: ${v.median_minutes} хв · текст є у ${fmt(v.text_share, 1)}% дописів · медіана ${v.median_text_chars} символів</div>
+        <div class="meter"><i data-w="${v.answered_24h}"></i></div>`;
+      box.append(j);
+    });
+    $('repliesNote').textContent = `Різниця ${fmt(r.difference_pp, 1)} в.п. (95% ДІ ${fmt(r.difference_lo, 1)}–${fmt(r.difference_hi, 1)}), відношення шансів ${fmt(r.odds_ratio, 2)} (${fmt(r.odds_ratio_lo, 2)}–${fmt(r.odds_ratio_hi, 2)}). Кожен спортивний сабреддит окремо теж нижче: r/sportsbook ${fmt(r.per_subreddit['r/sportsbook'], 1)}%, r/sportsbetting ${fmt(r.per_subreddit['r/sportsbetting'], 1)}%.`;
+  }
+
+  function countUp(node) {
+    const to = parseFloat(node.dataset.to);
+    const t0 = performance.now(), dur = 1600;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = `${fmt(to * eased, 1)}%`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- heatmap (overlap) ---------------- */
+  function heatColor(v) {
+    if (v == null) return '';
+    if (v < 1) { // cold: dim teal to near-black
+      const a = 0.25 + 0.6 * v;
+      return `background:rgba(69,217,255,${a.toFixed(2)});color:#06121a`;
+    }
+    const a = Math.min(1, 0.45 + Math.log2(v) * 0.2);
+    return `background:rgba(240,198,90,${a.toFixed(2)});color:#241a05`;
+  }
+
+  function renderOverlap(d) {
+    const o = d.overlap;
+    const n = o.types.length;
+    const g = $('heat');
+    g.style.gridTemplateColumns = `160px repeat(${n}, minmax(90px, 1fr))`;
+    g.append(el('div', { class: 'hdr' }, 'Тип / також у'));
+    o.types.forEach((t) => g.append(el('div', { class: 'hdr' }, esc(t))));
+    for (let i = 0; i < n; i++) {
+      g.append(el('div', { class: 'hdr row' }, esc(o.types[i])));
+      for (let j = 0; j < n; j++) {
+        const v = o.lift[i][j];
+        if (v == null) { g.append(el('div', { class: 'cell diag', 'aria-label': 'той самий тип' })); continue; }
+        g.append(el('div', { class: 'cell', style: heatColor(v), title: `${o.types[i]} і ${o.types[j]}` },
+          `<b>${fmt(v, 2)}×</b><small>(${o.shared[i][j]})</small>`));
+      }
+    }
+    const c = d.concentration;
+    const chips = [
+      [`${fmt(o.single_type_share, 1)}%`, 'акаунтів лише в одному залі', '#0d7a4f'],
+      [`${fmt(o.null_model_share, 1)}%`, 'було б за випадковості', '#444'],
+      [`${fmt(c.top10, 1)}%`, 'записів пишуть топ-10% акаунтів', '#c8102e'],
+      [fmt(c.gini, 2), 'коефіцієнт Джині', '#6b2fa8']
+    ];
+    chips.forEach(([v, l, col]) => $('concChips').append(el('div', { class: 'chip', style: `--chip:${col}` }, `<b>${v}</b><small>${l}</small>`)));
+  }
+
+  /* ---------------- pay table ---------------- */
+  function renderPayTable(d) {
+    const t = $('commTable');
+    t.innerHTML = `<tr><th>Зал</th><th>Сабреддити</th><th>Дописи</th><th>Коментарі</th><th>Коментарів на допис</th><th>Автори</th><th>Частка записів</th></tr>` +
+      d.communities.map((c) => `<tr><td><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.type)}</td>
+        <td>${c.subreddits.join(', ')}</td><td class="num">${fmt(c.posts)}</td><td class="num">${fmt(c.comments)}</td>
+        <td class="num">${fmt(c.comments_per_post, 2)}</td><td class="num">${fmt(c.authors)}</td>
+        <td class="num">${c.share_of_records != null ? fmt(c.share_of_records, 1) + '%' : '-'}</td></tr>`).join('');
+
+    const subs = d.subreddits.map((s) => ({
+      ...s,
+      share: s.removed_share != null ? s.removed_share : Math.round(1000 * (s.posts - s.not_removed) / s.posts) / 10
+    })).sort((a, b) => b.share - a.share);
+    const box = $('removedBars');
+    subs.forEach((s) => {
+      const b = el('div', { class: 'bar' });
+      b.innerHTML = `<span>${s.name}</span><div class="track"><div class="fill" data-w="${s.share}"></div></div><span class="pct">${fmt(s.share, 1)}%</span>`;
+      box.append(b);
+    });
+  }
+
+
+  /* ---------------- six months (lab 3 aggregates) ---------------- */
+  function renderSix(d) {
+    const x = d.six_months;
+    const sec = $('sixmonths');
+    if (!x || !sec) { if (sec) sec.remove(); return; }
+    $('sixLead').textContent = `${x.source}: ${fmt(x.communities)} спільнот, ${fmt(x.posts)} дописів і ${fmt(x.comments)} коментарів - разом ${fmt(x.records)} записів від ${fmt(x.authors)} авторів. ${x.gap_note}`;
+
+    const tot = x.posts + x.comments;
+    $('sixTypes').innerHTML = `<tr><th>Зал</th><th>Спільнот</th><th>Дописи</th><th>Коментарі</th><th>Коментарів на допис</th><th>Частка записів</th></tr>` +
+      x.types.map((r) => `<tr><td><span class="dot" style="background:${COLORS[r.key]}"></span>${esc(r.label)}</td>
+        <td class="num">${fmt(r.communities)}</td><td class="num">${fmt(r.posts)}</td><td class="num">${fmt(r.comments)}</td>
+        <td class="num">${fmt(r.comments / r.posts, 1)}</td><td class="num">${fmt(100 * (r.posts + r.comments) / tot, 1)}%</td></tr>`).join('') +
+      `<tr><td><b>Разом</b></td><td class="num"><b>${fmt(x.communities)}</b></td><td class="num"><b>${fmt(x.posts)}</b></td>
+        <td class="num"><b>${fmt(x.comments)}</b></td><td class="num"><b>${fmt(x.comments / x.posts, 1)}</b></td><td class="num"><b>100%</b></td></tr>`;
+
+    const w = x.weekday, wmax = Math.max(...w.values);
+    const wb = $('sixWeekday');
+    w.labels.forEach((l, i) => {
+      const b = el('div', { class: 'bar' });
+      b.innerHTML = `<span>${l}</span><div class="track"><div class="fill" data-w="${(100 * w.values[i] / wmax).toFixed(1)}"></div></div><span class="pct">${fmt(w.values[i], 1)}%</span>`;
+      wb.append(b);
+    });
+    $('sixWeekdayNote').textContent = w.note;
+
+    $('sixPosts').innerHTML = `<tr><th>Тип</th><th>Медіана тексту, символів</th><th>Дописів без тексту</th><th>Медіанна оцінка</th><th>Медіана коментарів</th></tr>` +
+      x.posts_by_type.map((r) => `<tr><td><span class="dot" style="background:${COLORS[r.key]}"></span>${esc(r.label)}</td>
+        <td class="num">${fmt(r.median_text)}</td><td class="num">${r.no_text}%</td><td class="num">${r.median_score}</td><td class="num">${r.median_comments}</td></tr>`).join('');
+
+    x.seasonality.forEach(([who, what], i) => $('sixSeason').append(
+      el('li', { 'data-n': String(i + 1).padStart(2, '0') }, `<b>${esc(who)}:</b> ${esc(what)}`)));
+
+    $('sixRepl').innerHTML = `<tr><th>Показник</th><th>Вересень, тести (лаб 4)</th><th>Травень–жовтень (лаб 3)</th><th>Збігається?</th></tr>` +
+      x.replication.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><b>${esc(r[3])}</b></td></tr>`).join('');
+
+    const c = x.concentration;
+    [[fmt(x.authors), 'авторів за 6 місяців', '#1f5fbf'],
+     [`${c.top10}%`, 'записів пишуть топ-10% авторів', '#c8102e'],
+     [`${fmt(c.one_record, 1)}%`, 'авторів мають лише один запис', '#444'],
+     [c.new_authors_share, 'авторів щомісяця нові', '#0d7a4f']]
+      .forEach(([v, l, col]) => $('sixChips').append(el('div', { class: 'chip', style: `--chip:${col}` }, `<b>${v}</b><small>${l}</small>`)));
+  }
+
+  /* ---------------- harm (quiet section) ---------------- */
+  function renderHarm(d) {
+    const h = d.harm;
+    const cards = [
+      ['Відновлення', `≈${fmt(h.recovery.value, 1)}%`, `95% ДІ ${fmt(h.recovery.lo, 1)}–${fmt(h.recovery.hi, 1)}`],
+      ['Загальний гемблінг', `${fmt(h.general.value, 1)}%`, `95% ДІ ${fmt(h.general.lo, 1)}–${fmt(h.general.hi, 1)}`],
+      ['Усі інші спільноти', `${fmt(h.other.value, 2)}%`, 'оцінка без інтервалу']
+    ];
+    cards.forEach(([l, v, s]) => $('harmGrid').append(el('div', { class: 'harm-card' }, `<div class="hl">${l}</div><div class="hv">${v}</div><div class="hl">${s}</div>`)));
+    $('valTable').innerHTML = `<tr><th>Страта</th><th>Розмічено</th><th>Позначено правилом</th><th>Точність</th><th>Повнота</th></tr>` +
+      h.validation.map((v) => `<tr><td>${esc(v.stratum)}</td><td class="num">${v.labelled}</td><td class="num">${fmt(v.flagged)}</td>
+        <td class="num">${v.precision.toFixed(2)}</td><td class="num">${v.recall.toFixed(2)}</td></tr>`).join('');
+  }
+
+
+  /* ---------------- future work ---------------- */
+  function renderFuture(d) {
+    const box = $('futureList');
+    if (!box) return;
+    if (!d.future || !d.future.length) { $('future').remove(); return; }
+    d.future.forEach((f, i) => box.append(el('div', { class: 'bet' },
+      `<div class="bet-chip">${String(i + 1).padStart(2, '0')}</div>
+       <div class="bet-icon" aria-hidden="true">${f.icon}</div>
+       <h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>`)));
+  }
+
+  /* ---------------- rules & footer ---------------- */
+  function renderRules(d) {
+    d.limitations.forEach((t, i) => $('rulesList').append(el('li', { 'data-n': String(i + 1).padStart(2, '0') }, esc(t))));
+    $('footerMeta').textContent = `${d.meta.team} · Джерело: ${d.meta.source}${API ? '' : ' · статична версія'}`;
+    $('repoLink').href = d.meta.repo;
+    $('dataLink').href = d.meta.dataset;
+  }
+
+  /* ---------------- scroll effects ---------------- */
+  function initReveal() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const t = en.target;
+        t.classList.add('in');
+        t.querySelectorAll('[data-to]').forEach(countUp);
+        t.querySelectorAll('[data-w]').forEach((x) => { x.style.width = `${x.dataset.w}%`; });
+        io.unobserve(t);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('main .section').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
+  }
+
+  /* ---------------- boot ---------------- */
+  loadData().then((d) => {
+    DATA = d;
+    renderHero(d);
+    initSlots(d);
+    renderCards(d);
+    renderSunday(d);
+    renderNight(d);
+    renderReplies(d);
+    renderOverlap(d);
+    renderPayTable(d);
+    renderSix(d);
+    renderHarm(d);
+    renderRules(d);
+    renderFuture(d);
+    initReveal();
+  }).catch((err) => {
+    document.querySelector('main').innerHTML = `<section class="section dark"><h2>Казино зачинене</h2><p class="lead">${esc(err.message)}</p></section>`;
+  });
+})();
+
+</script>
+</body>
+</html>

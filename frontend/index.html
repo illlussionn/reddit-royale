@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Royale - Ставки йдуть за календарем NFL, відновлення - ні</title>
+<meta name="claude:search" content="Сайт у стилі казино з результатами дослідження спільнот про азартні ігри на Reddit. Відвідувач смикає важіль ігрового автомата, щоб отримати висновок, перевертає гральні карти з доказами й гортає неонове табло, стопки фішок і теплову карту. Темне зелене сукно, золото й неон, як у лендингу казино або інфографіці.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%B0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="bulbs" aria-hidden="true"></div>
+  <p class="neon-sign" aria-label="Reddit Royale">REDDIT <span>ROYALE</span></p>
+  <h1 id="title">Ставки йдуть за календарем NFL, відновлення - ні</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <div class="chips" id="chips"></div>
+  <p class="team" id="team"></p>
+  <a class="btn-gold" href="#slots">До автомата</a>
+</header>
+
+<main>
+
+<!-- ============ SLOT MACHINE ============ -->
+<section id="slots" class="section felt">
+  <p class="eyebrow">Автомат інсайтів</p>
+  <h2>Смикніть важіль - отримайте висновок</h2>
+  <div class="slot-wrap">
+    <div class="cabinet">
+      <div class="cabinet-top">JACKPOT · 5 ІНСАЙТІВ</div>
+      <div class="reels" id="reels">
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+        <div class="reel"><div class="strip"></div></div>
+      </div>
+      <button class="spin-btn" id="spinBtn">КРУТИТИ</button>
+    </div>
+    <button class="lever" id="lever" aria-label="Смикнути важіль"><span class="knob"></span><span class="stick"></span></button>
+    <div class="win-panel" id="winPanel" aria-live="polite">
+      <p class="win-empty">Автомат чекає. Кожен виграш - один із п’яти висновків звіту з доказами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section id="cards" class="section dark">
+  <p class="eyebrow">Карти на стіл</p>
+  <h2>П’ять висновків - п’ять карт</h2>
+  <p class="lead">Натисніть на карту, щоб перевернути її й побачити докази.</p>
+  <div class="hand" id="hand"></div>
+</section>
+
+<!-- ============ SUNDAY BOARD ============ -->
+<section id="sunday" class="section felt">
+  <p class="eyebrow">Табло коефіцієнтів</p>
+  <h2>Неділя: коментарі в неділю / в інші дні</h2>
+  <p class="lead">Точка - оцінка, вуса - 95% довірчий інтервал (блоковий бутстреп за днями). Лінія 1,0 - «неділя як усі дні».</p>
+  <div class="board" id="sundayBoard"></div>
+  <p class="note">Вересень 2024: 5 неділь проти 24 інших днів, дні за східним часом США. Для покеру інтервал у звіті не наведено.</p>
+</section>
+
+<!-- ============ NIGHT ============ -->
+<section id="night" class="section dark">
+  <p class="eyebrow">Нічна зміна · вересень 2024</p>
+  <h2>Хто пише, коли казино спить</h2>
+  <p class="lead" id="nightLead"></p>
+  <div class="stacks" id="stacks"></div>
+  <div class="table-wrap"><table class="pay" id="hourlyTable"></table></div>
+</section>
+
+<!-- ============ REPLIES ============ -->
+<section id="replies" class="section felt">
+  <p class="eyebrow">Джекпот уваги · вересень 2024</p>
+  <h2>Скільки дописів отримують відповідь за 24 години</h2>
+  <div class="jackpots" id="jackpots"></div>
+  <p class="note" id="repliesNote"></p>
+</section>
+
+<!-- ============ OVERLAP ============ -->
+<section id="overlap" class="section dark">
+  <p class="eyebrow">Зали не перетинаються · вересень 2024</p>
+  <h2>Хто ходить до сусіднього залу</h2>
+  <p class="lead">Ліфт перетину авторів: 1 - як за випадковості, менше 1 - зали уникають одне одного. У дужках - кількість спільних акаунтів (із 3+ записами).</p>
+  <div class="heat" id="heat"></div>
+  <div class="chips small" id="concChips"></div>
+</section>
+
+<!-- ============ PAY TABLE ============ -->
+<section id="paytable" class="section felt">
+  <p class="eyebrow">Таблиця виплат · вересень 2024</p>
+  <h2>Сім сабреддитів, п’ять залів</h2>
+  <div class="table-wrap"><table class="pay" id="commTable"></table></div>
+  <h3>Частка видалених дописів</h3>
+  <div class="bars" id="removedBars"></div>
+</section>
+
+<!-- ============ SIX MONTHS (lab 3) ============ -->
+<section id="sixmonths" class="section dark">
+  <p class="eyebrow">Шість місяців · травень–жовтень 2024</p>
+  <h2>За пів року в кожного залу свій сезон</h2>
+  <p class="lead" id="sixLead"></p>
+  <div class="table-wrap"><table class="pay" id="sixTypes"></table></div>
+  <h3>Що змінилося за пів року</h3>
+  <ul class="rules" id="sixSeason"></ul>
+  <h3>Коли пишуть: дні тижня</h3>
+  <div class="bars" id="sixWeekday"></div>
+  <p class="note" id="sixWeekdayNote"></p>
+  <h3>Які дописи в кожному залі</h3>
+  <div class="table-wrap"><table class="pay" id="sixPosts"></table></div>
+  <h3>Чи тримаються вересневі висновки на шести місяцях</h3>
+  <div class="table-wrap"><table class="pay" id="sixRepl"></table></div>
+  <p class="note">Години у лаб 3 - за UTC, у тестах - за східним часом США, тому порівнюємо напрямок і порядок величин, а не точні значення.</p>
+  <div class="chips small" id="sixChips" style="margin-top:40px"></div>
+</section>
+
+<!-- ============ HARM (quiet) ============ -->
+<section id="harm" class="section quiet">
+  <p class="eyebrow quiet-eyebrow">Тут не грають · вересень 2024</p>
+  <h2>Розкриття шкоди від гемблінгу</h2>
+  <p class="lead">Частка дописів, у яких людина описує шкоду: зриви, борги, втрату контролю. Оцінка перезважена з 300 дописів, розмічених вручну.</p>
+  <div class="harm-grid" id="harmGrid"></div>
+  <div class="table-wrap"><table class="pay plain" id="valTable"></table></div>
+  <p class="note" id="harmNote"></p>
+</section>
+
+<!-- ============ HOUSE RULES ============ -->
+<section id="rules" class="section dark">
+  <p class="eyebrow">Правила закладу</p>
+  <h2>Що ці дані можуть і чого не можуть сказати</h2>
+  <ul class="rules" id="rulesList"></ul>
+</section>
+
+<!-- ============ FUTURE ============ -->
+<section id="future" class="section felt">
+  <p class="eyebrow">Наступна роздача</p>
+  <h2>Як покращити проєкт</h2>
+  <p class="lead">Що ми зробили б далі, щоб висновки стали сильнішими.</p>
+  <div class="future" id="futureList"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="neon-small">У казино виграє заклад. У дослідженні - перевірка.</p>
+  <p id="footerMeta"></p>
+  <p class="links"><a id="repoLink" href="#" target="_blank" rel="noopener">Репозиторій GitHub</a> · <a id="dataLink" href="#" target="_blank" rel="noopener">Датасет</a></p>
+  <p class="help">Якщо азартні ігри стали для вас проблемою - звернення по допомогу працює. Поговоріть із близькими або фахівцем.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
