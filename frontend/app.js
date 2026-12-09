@@ -165,49 +165,71 @@
     });
     svg += '</svg>';
     $('sundayBoard').innerHTML = svg;
+
+    // аномальні дні за пів року
+    const days = d.six_months.anomaly_days;
+    const W2 = 1000, rh = 46, t2 = 20, mid = 500, sc = 100;
+    const H2 = t2 + days.length * rh + 34;
+    let g = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Дні з найбільшим відхиленням кількості коментарів">`;
+    for (let v = -3; v <= 3; v++) {
+      g += `<line x1="${mid + v * sc}" x2="${mid + v * sc}" y1="${t2 - 8}" y2="${H2 - 26}" stroke="${v === 0 ? '#f0c65a' : '#1d2a1d'}" stroke-width="${v === 0 ? 2 : 1}"/>`;
+      g += `<text x="${mid + v * sc}" y="${H2 - 6}" text-anchor="middle" font-size="13" fill="#7f9a7f">${v > 0 ? '+' : ''}${v}</text>`;
+    }
+    days.forEach((x, i) => {
+      const y = t2 + i * rh + rh / 2;
+      const sun = x.wd === 'нд';
+      const col = sun ? (x.z > 0 ? '#ff6b5a' : '#45d9ff') : '#5d6b5d';
+      const x0 = x.z > 0 ? mid : mid + x.z * sc;
+      g += `<text x="${150}" y="${y + 5}" text-anchor="end" font-size="16" fill="#f7f1e1" font-weight="${sun ? 700 : 400}">${x.date}, ${x.wd}</text>`;
+      g += `<rect x="${x0}" y="${y - 12}" width="${Math.abs(x.z) * sc}" height="24" rx="5" fill="${col}"/>`;
+      g += `<text x="${x.z > 0 ? mid + x.z * sc + 10 : mid + 12}" y="${y + 5}" text-anchor="start" font-size="14" fill="${sun ? '#f7f1e1' : '#9fb59f'}">${x.z > 0 ? '+' : ''}${fmt(x.z, 1)}${x.note ? ' · ' + esc(x.note) : ''}</text>`;
+    });
+    g += '</svg>';
+    card('chartSundays', 'Літні неділі - найтихіші дні, неділі сезону NFL - найгучніші',
+      'Дні травня–жовтня 2024 з найбільшим відхиленням кількості коментарів від 28-денної медіани (z-оцінка); неділі виділено кольором',
+      'Джерело: звіт 3_9, рис. 29 (аномалії, 21–30 вересня виключено). Табло нижче - тест на повному вересні зі звіту 4_9.',
+      [{ name: 'Неділя, тихіше звичного', color: '#45d9ff' }, { name: 'Неділя, гучніше звичного', color: '#ff6b5a' }, { name: 'Інший день', color: '#5d6b5d' }], g);
   }
 
   /* ---------------- chip stacks (night share) ---------------- */
   function renderNight(d) {
-    const n = d.night_share;
-    $('nightLead').textContent = `Частка коментарів, написаних ${n.window}. Одна фішка = 1 відсоткового пункту. Пунктир - ${n.uniform_baseline}%, якби коментарі розподілялися по годинах рівномірно.`;
+    const hs = d.six_months.hourly;
+    $('nightLead').textContent = `Частка коментарів травня–жовтня 2024, написаних з 01:00 до 06:59 за східним часом США. Одна фішка = 1 відсотковий пункт. Пунктир - 25%, якби коментарі розподілялися по годинах рівномірно.`;
     const box = $('stacks');
-    const PX = 10; // px per percentage point (disc 12px − 2px overlap)
-    n.values.forEach((v) => {
+    const PX = 10;
+    [...hs].sort((a, b) => a.night - b.night).forEach((v) => {
       const s = el('div', { class: 'stack', style: `--chip:${COLORS[v.key]}` });
       s.append(el('div', { class: 'lbl' }, esc(v.label)));
-      const discs = Math.round(v.value);
+      const discs = Math.round(v.night);
       for (let i = 0; i < discs; i++) s.append(el('div', { class: 'disc', style: `animation-delay:${i * 40}ms` }));
-      s.append(el('div', { class: 'val', style: `color:${COLORS[v.key]}` }, `${fmt(v.value, 1)}%`));
+      s.append(el('div', { class: 'val', style: `color:${COLORS[v.key]}` }, `≈${fmt(v.night, 0)}%`));
       box.append(s);
     });
-    const base = el('div', { class: 'baseline', style: `bottom:${50 + n.uniform_baseline * PX}px` }, `<span>${n.uniform_baseline}% - рівномірно</span>`);
-    box.append(base);
+    box.append(el('div', { class: 'baseline', style: `bottom:${50 + 25 * PX}px` }, `<span>25% - рівномірно</span>`));
 
     const t = $('hourlyTable');
     t.innerHTML = `<tr><th>Тип спільноти</th><th>Коментарів</th><th>Найактивніша година ET</th><th>Найтихіша година ET</th><th>Пік / мінімум</th></tr>` +
-      d.hourly.map((h) => `<tr><td><span class="dot" style="background:${COLORS[h.key]}"></span>${esc(h.label)}</td>
-        <td class="num">${fmt(h.comments)}</td><td>${h.peak_hour} (${fmt(h.peak_share, 2)}%)</td>
-        <td>${h.min_hour} (${fmt(h.min_share, 2)}%)</td><td class="num"><b>${fmt(h.swing, 1)}×</b></td></tr>`).join('');
+      hs.map((h) => `<tr><td><span class="dot" style="background:${COLORS[h.key]}"></span>${esc(h.label)}</td>
+        <td class="num">${fmt(h.comments)}</td><td>${h.peak_hour} (≈${fmt(h.peak_share, 1)}%)</td>
+        <td>${h.min_hour} (≈${fmt(h.min_share, 1)}%)</td><td class="num"><b>≈${fmt(h.swing, 1)}×</b></td></tr>`).join('');
+    const sep = d.hourly.map((h) => `${h.label.toLowerCase()} ${fmt(h.swing, 1)}×`).join(', ');
+    $('nightNote').textContent = `Значення зчитано з рис. 9 звіту 3_9 (години UTC переведено у східний час США, мінус 4 години), тому вони приблизні. Перевірка на повному вересні (звіт 4_9, табл. 6) дає той самий порядок: ${sep}.`;
   }
 
   /* ---------------- jackpots (replies) ---------------- */
   function renderReplies(d) {
-    const r = d.replies;
-    const items = [
-      ['recovery', 'Відновлення', r.recovery],
-      ['sports', 'Спортивні ставки', r.sports]
-    ];
+    const r6 = d.six_months.replies, r = d.replies;
+    const items = [['recovery', 'Відновлення', r6.recovery], ['sports', 'Спортивні ставки', r6.sports]];
     const box = $('jackpots');
     items.forEach(([k, label, v]) => {
       const j = el('div', { class: 'jackpot', style: `--jc:${COLORS[k]}` });
-      j.innerHTML = `<div class="counter" data-to="${v.answered_24h}">0%</div>
-        <div class="who">${label}</div>
-        <div class="sub">Медіана до першої відповіді: ${v.median_minutes} хв · текст є у ${fmt(v.text_share, 1)}% дописів · медіана ${v.median_text_chars} символів</div>
-        <div class="meter"><i data-w="${v.answered_24h}"></i></div>`;
+      j.innerHTML = `<div class="counter" data-to="${v.text_share}">0%</div>
+        <div class="who">${label}: дописів із текстом</div>
+        <div class="sub">Медіана тексту ${v.median_text_chars} символів · перша відповідь у середньому (медіана) за ${v.median_minutes} хв · за 10 хв відповідають на ${v.within10}% дописів, що отримали відповідь</div>
+        <div class="meter"><i data-w="${v.text_share}"></i></div>`;
       box.append(j);
     });
-    $('repliesNote').textContent = `Різниця ${fmt(r.difference_pp, 1)} в.п. (95% ДІ ${fmt(r.difference_lo, 1)}–${fmt(r.difference_hi, 1)}), відношення шансів ${fmt(r.odds_ratio, 2)} (${fmt(r.odds_ratio_lo, 2)}–${fmt(r.odds_ratio_hi, 2)}). Кожен спортивний сабреддит окремо теж нижче: r/sportsbook ${fmt(r.per_subreddit['r/sportsbook'], 1)}%, r/sportsbetting ${fmt(r.per_subreddit['r/sportsbetting'], 1)}%.`;
+    $('repliesNote').textContent = `Травень–жовтень 2024, звіт 3_9, рис. 12 і 27. Частку дописів, які взагалі отримали відповідь за 24 години, звіт 4_9 рахує на повному вересні: ${fmt(r.recovery.answered_24h, 1)}% у відновленні проти ${fmt(r.sports.answered_24h, 1)}% у ставках (різниця ${fmt(r.difference_pp, 1)} в.п., 95% ДІ ${fmt(r.difference_lo, 1)}–${fmt(r.difference_hi, 1)}).`;
   }
 
   function countUp(node) {
@@ -234,27 +256,31 @@
   }
 
   function renderOverlap(d) {
-    const o = d.overlap;
-    const n = o.types.length;
+    const o = d.six_months.overlap;
+    const n = o.subs.length;
     const g = $('heat');
-    g.style.gridTemplateColumns = `160px repeat(${n}, minmax(90px, 1fr))`;
-    g.append(el('div', { class: 'hdr' }, 'Тип / також у'));
-    o.types.forEach((t) => g.append(el('div', { class: 'hdr' }, esc(t))));
+    g.classList.add('pct');
+    g.style.gridTemplateColumns = `150px repeat(${n}, minmax(64px, 1fr))`;
+    g.append(el('div', { class: 'hdr' }, 'Автори з… / також у'));
+    const nm = (t) => esc(t).replace(/(sports|problem|Chumba|online|Gambling|Poker_)(?=[A-Za-z])/g, '$1<wbr>');
+    o.subs.forEach((t) => g.append(el('div', { class: 'hdr' }, nm(t))));
     for (let i = 0; i < n; i++) {
-      g.append(el('div', { class: 'hdr row' }, esc(o.types[i])));
+      g.append(el('div', { class: 'hdr row' }, `<span>${nm(o.subs[i])}</span><small>${fmt(o.authors[i])} авт.</small>`));
       for (let j = 0; j < n; j++) {
-        const v = o.lift[i][j];
-        if (v == null) { g.append(el('div', { class: 'cell diag', 'aria-label': 'той самий тип' })); continue; }
-        g.append(el('div', { class: 'cell', style: heatColor(v), title: `${o.types[i]} і ${o.types[j]}` },
-          `<b>${fmt(v, 2)}×</b><small>(${o.shared[i][j]})</small>`));
+        const v = o.pct[i][j];
+        if (v == null) { g.append(el('div', { class: 'cell diag', 'aria-label': 'той самий сабреддит' })); continue; }
+        const a = Math.min(1, 0.08 + Math.sqrt(v / 63) * 0.92);
+        const ink = a > 0.5 ? '#241a05' : '#f7f1e1';
+        g.append(el('div', { class: 'cell', style: `background:rgba(240,198,90,${a.toFixed(2)});color:${ink}`, title: `${v}% авторів r/${o.subs[i]} писали і в r/${o.subs[j]}` },
+          `<b>${v}%</b>`));
       }
     }
-    const c = d.concentration;
+    const c6 = d.six_months.concentration, ov = d.overlap;
     const chips = [
-      [`${fmt(o.single_type_share, 1)}%`, 'акаунтів лише в одному залі', '#0d7a4f'],
-      [`${fmt(o.null_model_share, 1)}%`, 'було б за випадковості', '#444'],
-      [`${fmt(c.top10, 1)}%`, 'записів пишуть топ-10% акаунтів', '#c8102e'],
-      [fmt(c.gini, 2), 'коефіцієнт Джині', '#6b2fa8']
+      [fmt(d.six_months.authors), 'авторів за пів року', '#0d7a4f'],
+      [`${fmt(c6.one_record, 1)}%`, 'авторів мають лише один запис', '#444'],
+      [`${c6.top10}%`, 'записів пишуть топ-10% авторів', '#c8102e'],
+      [`${fmt(ov.lift[0][1], 2)}×`, 'ліфт ставки й відновлення, перевірка на вересні', '#6b2fa8']
     ];
     chips.forEach(([v, l, col]) => $('concChips').append(el('div', { class: 'chip', style: `--chip:${col}` }, `<b>${v}</b><small>${l}</small>`)));
   }
@@ -460,11 +486,11 @@
         [{ color: C.posts }, { color: C.comments }], { max: 80, unit: '%', dec: 1, aria: 'Частки дописів і коментарів за сабреддитами' }));
 
     // 2. Ритм доби: найтихіша і найактивніша година
-    const hr = d.hourly.map((h) => ({ label: h.label, min: h.min_share, max: h.peak_share,
-      minLab: h.min_hour, maxLab: h.peak_hour, color: COLORS[h.key], note: `${fmt(h.swing, 1)}×` }));
+    const hr = d.six_months.hourly.map((h) => ({ label: h.label, min: h.min_share, max: h.peak_share,
+      minLab: h.min_hour, maxLab: h.peak_hour, color: COLORS[h.key], note: `≈${fmt(h.swing, 1)}×` }));
     card('chartClock', 'Ставки живуть увечері, відновлення пише цілодобово',
-      'Частка коментарів у найтихішу (порожнє коло) і найактивнішу (заповнене) годину доби, східний час США; праворуч - у скільки разів пік більший за мінімум',
-      'Джерело: звіт 4_9, табл. 6 (вересень 2024). Пунктир - 4,17%, якби коментарі йшли рівномірно.',
+      'Частка коментарів травня–жовтня 2024 у найтихішу (порожнє коло) і найактивнішу (заповнене) годину доби, східний час США; праворуч - у скільки разів пік більший за мінімум',
+      'Джерело: звіт 3_9, рис. 9 (значення зчитано з графіка, години UTC переведено в ET). Пунктир - 4,17%, якби коментарі йшли рівномірно.',
       null, dumbbell(hr, { max: 8, ref: 100 / 24, refLabel: 'рівномірно', aria: 'Розмах добової активності за типами спільнот' }));
 
     // 3. Час до першої відповіді

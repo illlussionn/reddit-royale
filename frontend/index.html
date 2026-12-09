@@ -56,8 +56,10 @@
 
 <!-- ============ SUNDAY BOARD ============ -->
 <section id="sunday" class="section felt">
-  <p class="eyebrow">Табло коефіцієнтів</p>
+  <p class="eyebrow">Табло коефіцієнтів · травень–жовтень 2024</p>
   <h2>Неділя: коментарі в неділю / в інші дні</h2>
+  <div class="chart-card" id="chartSundays"></div>
+  <h3>Перевірка на повному вересні</h3>
   <p class="lead">Точка - оцінка, вуса - 95% довірчий інтервал (блоковий бутстреп за днями). Лінія 1,0 - «неділя як усі дні».</p>
   <div class="board" id="sundayBoard"></div>
   <p class="note">Вересень 2024: 5 неділь проти 24 інших днів, дні за східним часом США. Для покеру інтервал у звіті не наведено.</p>
@@ -65,18 +67,19 @@
 
 <!-- ============ NIGHT ============ -->
 <section id="night" class="section dark">
-  <p class="eyebrow">Нічна зміна · вересень 2024</p>
+  <p class="eyebrow">Нічна зміна · травень–жовтень 2024</p>
   <h2>Хто пише, коли казино спить</h2>
   <p class="lead" id="nightLead"></p>
   <div class="stacks" id="stacks"></div>
   <div class="chart-card" id="chartClock"></div>
   <div class="table-wrap"><table class="pay" id="hourlyTable"></table></div>
+  <p class="note" id="nightNote"></p>
 </section>
 
 <!-- ============ REPLIES ============ -->
 <section id="replies" class="section felt">
-  <p class="eyebrow">Джекпот уваги · вересень 2024</p>
-  <h2>Скільки дописів отримують відповідь за 24 години</h2>
+  <p class="eyebrow">Джекпот уваги · травень–жовтень 2024</p>
+  <h2>Відновлення пише історії, ставки пишуть рядок</h2>
   <div class="jackpots" id="jackpots"></div>
   <div class="chart-card" id="chartReply"></div>
   <p class="note" id="repliesNote"></p>
@@ -84,10 +87,11 @@
 
 <!-- ============ OVERLAP ============ -->
 <section id="overlap" class="section dark">
-  <p class="eyebrow">Зали не перетинаються · вересень 2024</p>
+  <p class="eyebrow">Зали не перетинаються · травень–жовтень 2024</p>
   <h2>Хто ходить до сусіднього залу</h2>
-  <p class="lead">Ліфт перетину авторів: 1 - як за випадковості, менше 1 - зали уникають одне одного. У дужках - кількість спільних акаунтів (із 3+ записами).</p>
+  <p class="lead">Яка частка авторів сабреддиту в рядку писала також у сабреддиті в стовпці. Під назвою - кількість авторів за пів року. Найсильніші зв'язки - всередині однієї теми; лише 4–5% авторів r/problemgambling писали у спортивних ставках.</p>
   <div class="heat" id="heat"></div>
+  <p class="note" style="margin-top:-20px">Джерело: звіт 3_9, рис. 16 (10 найбільших сабреддитів). Перевірка на вересні (звіт 4_9): ліфт перетину ставок і відновлення 0,15, тобто в 6–7 разів менше, ніж за випадковості.</p>
   <div class="chart-card" id="chartConc"></div>
   <div class="chips small" id="concChips"></div>
 </section>
@@ -126,9 +130,9 @@
 
 <!-- ============ HARM (quiet) ============ -->
 <section id="harm" class="section quiet">
-  <p class="eyebrow quiet-eyebrow">Тут не грають · вересень 2024</p>
+  <p class="eyebrow quiet-eyebrow">Тут не грають · ручна розмітка</p>
   <h2>Розкриття шкоди від гемблінгу</h2>
-  <p class="lead">Частка дописів, у яких людина описує шкоду: зриви, борги, втрату контролю. Оцінка перезважена з 300 дописів, розмічених вручну.</p>
+  <p class="lead">Частка дописів, у яких людина описує шкоду: зриви, борги, втрату контролю. Оцінка перезважена з 300 дописів вересня 2024, розмічених вручну. Ручну розмітку ми зробили один раз, на вибірці з вересня, тому цей розділ не ділиться на місяці.</p>
   <div class="harm-grid" id="harmGrid"></div>
   <div class="chart-card quiet-card" id="chartVal"></div>
   <div class="table-wrap"><table class="pay plain" id="valTable"></table></div>
