@@ -262,11 +262,24 @@
   /* ---------------- pay table ---------------- */
   function renderPayTable(d) {
     const t = $('commTable');
-    t.innerHTML = `<tr><th>Зал</th><th>Сабреддити</th><th>Дописи</th><th>Коментарі</th><th>Коментарів на допис</th><th>Автори</th><th>Частка записів</th></tr>` +
-      d.communities.map((c) => `<tr><td><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.type)}</td>
-        <td>${c.subreddits.join(', ')}</td><td class="num">${fmt(c.posts)}</td><td class="num">${fmt(c.comments)}</td>
-        <td class="num">${fmt(c.comments_per_post, 2)}</td><td class="num">${fmt(c.authors)}</td>
-        <td class="num">${c.share_of_records != null ? fmt(c.share_of_records, 1) + '%' : '-'}</td></tr>`).join('');
+    const sm = (d.six_months || {}).subreddits;
+    if (sm) {
+      const P6 = sm.reduce((a, x) => a + x.posts, 0), K6 = sm.reduce((a, x) => a + x.comments, 0);
+      t.innerHTML = `<tr><th>Сабреддит</th><th>Зал</th><th>Дописи</th><th>Коментарі</th><th>Коментарів на допис</th><th>Автори</th><th>Частка записів</th></tr>` +
+        sm.map((x) => `<tr><td><span class="dot" style="background:${COLORS[x.type]}"></span>${esc(x.name)}</td>
+          <td>${esc((d.communities.find((c) => c.key === x.type) || {}).type || '')}</td>
+          <td class="num">${fmt(x.posts)}</td><td class="num">${fmt(x.comments)}</td>
+          <td class="num">${fmt(x.comments / x.posts, 1)}</td><td class="num">${x.authors != null ? fmt(x.authors) : 'н/д'}</td>
+          <td class="num">${fmt(100 * (x.posts + x.comments) / (P6 + K6), 1)}%</td></tr>`).join('') +
+        `<tr><td><b>Разом</b></td><td></td><td class="num"><b>${fmt(P6)}</b></td><td class="num"><b>${fmt(K6)}</b></td>
+          <td class="num"><b>${fmt(K6 / P6, 1)}</b></td><td></td><td class="num"><b>100%</b></td></tr>`;
+    } else {
+      t.innerHTML = `<tr><th>Зал</th><th>Сабреддити</th><th>Дописи</th><th>Коментарі</th><th>Коментарів на допис</th><th>Автори</th><th>Частка записів</th></tr>` +
+        d.communities.map((c) => `<tr><td><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.type)}</td>
+          <td>${c.subreddits.join(', ')}</td><td class="num">${fmt(c.posts)}</td><td class="num">${fmt(c.comments)}</td>
+          <td class="num">${fmt(c.comments_per_post, 2)}</td><td class="num">${fmt(c.authors)}</td>
+          <td class="num">${c.share_of_records != null ? fmt(c.share_of_records, 1) + '%' : '-'}</td></tr>`).join('');
+    }
 
     const subs = d.subreddits.map((s) => ({
       ...s,
@@ -349,6 +362,160 @@
        <h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>`)));
   }
 
+
+  /* ---------------- charts (SVG, з даних звітів) ---------------- */
+  const INK = '#f7f1e1', MUTE = '#9aa6bd', GRID = 'rgba(255,255,255,.10)';
+
+  function card(id, title, sub, src, legend, svg) {
+    const box = $(id);
+    if (!box) return;
+    const leg = legend ? `<div class="chart-legend">${legend.map((l) => `<span><i style="background:${l.color}"></i>${esc(l.name)}</span>`).join('')}</div>` : '';
+    box.innerHTML = `<p class="chart-title">${esc(title)}</p><p class="chart-sub">${esc(sub)}</p>${leg}${svg}<p class="chart-src">${esc(src)}</p>`;
+  }
+
+  /* горизонтальні групи смуг: rows [{label, values:[...]}], series [{name,color}] */
+  function hbars(rows, series, { max, unit = '', dec = 1, labelW = 190, aria }) {
+    const W = 1000, barH = 16, gap = 4, rowGap = 18;
+    const grpH = series.length * (barH + gap) - gap;
+    const H = rows.length * (grpH + rowGap) + 26;
+    const x0 = labelW, x1 = W - 70;
+    const sx = (v) => x0 + (v / max) * (x1 - x0);
+    let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+    for (let t = 0; t <= 4; t++) {
+      const v = (max / 4) * t, x = sx(v);
+      g += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 22}" stroke="${GRID}"/>`;
+      g += `<text x="${x}" y="${H - 6}" fill="${MUTE}" font-size="12" text-anchor="middle">${fmt(v, v % 1 ? 1 : 0)}${unit}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const y = i * (grpH + rowGap);
+      g += `<text x="${x0 - 12}" y="${y + grpH / 2 + 5}" fill="${INK}" font-size="15" text-anchor="end">${esc(r.label)}</text>`;
+      r.values.forEach((v, k) => {
+        if (v == null) return;
+        const yy = y + k * (barH + gap);
+        g += `<rect x="${x0}" y="${yy}" width="${Math.max(1.5, sx(v) - x0)}" height="${barH}" rx="3" fill="${series[k].color}"/>`;
+        g += `<text x="${sx(v) + 6}" y="${yy + barH - 3}" fill="${INK}" font-size="13">${fmt(v, dec)}${unit}</text>`;
+      });
+    });
+    return g + '</svg>';
+  }
+
+  /* 100% смуги: rows [{label, parts:[...]}], series [{name,color,ink}] */
+  function stack100(rows, series, aria) {
+    const W = 1000, barH = 44, rowGap = 26, x0 = 190, x1 = W - 20;
+    const H = rows.length * (barH + rowGap);
+    let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+    rows.forEach((r, i) => {
+      const y = i * (barH + rowGap) + 4;
+      g += `<text x="${x0 - 12}" y="${y + barH / 2 + 5}" fill="${INK}" font-size="15" text-anchor="end">${esc(r.label)}</text>`;
+      let x = x0;
+      r.parts.forEach((v, k) => {
+        const w = (v / 100) * (x1 - x0);
+        g += `<rect x="${x}" y="${y}" width="${w}" height="${barH}" fill="${series[k].color}" stroke="#0b0f1a" stroke-width="2"/>`;
+        if (w > 60) g += `<text x="${x + w / 2}" y="${y + barH / 2 + 6}" fill="${series[k].ink || '#111'}" font-size="16" font-weight="700" text-anchor="middle">${fmt(v, 1)}%</text>`;
+        x += w;
+      });
+    });
+    return g + '</svg>';
+  }
+
+  /* гантелі: rows [{label,min,max,minLab,maxLab,color,note}] */
+  function dumbbell(rows, { max, ref, refLabel, aria }) {
+    const W = 1000, rowH = 58, x0 = 190, x1 = W - 120, top = 26;
+    const H = top + rows.length * rowH + 24;
+    const sx = (v) => x0 + (v / max) * (x1 - x0);
+    let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+    for (let v = 0; v <= max + 1e-9; v += 1) {
+      g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${H - 22}" stroke="${GRID}"/>`;
+      g += `<text x="${sx(v)}" y="${H - 6}" fill="${MUTE}" font-size="12" text-anchor="middle">${v}%</text>`;
+    }
+    if (ref != null) {
+      g += `<line x1="${sx(ref)}" x2="${sx(ref)}" y1="${top - 14}" y2="${H - 22}" stroke="#f0c65a" stroke-dasharray="5 5" stroke-width="1.5"/>`;
+      g += `<text x="${sx(ref) + 6}" y="${top - 12}" fill="#f0c65a" font-size="12">${esc(refLabel)}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2;
+      g += `<text x="${x0 - 12}" y="${y + 5}" fill="${INK}" font-size="15" text-anchor="end">${esc(r.label)}</text>`;
+      g += `<line x1="${sx(r.min)}" x2="${sx(r.max)}" y1="${y}" y2="${y}" stroke="${r.color}" stroke-width="6" stroke-linecap="round" opacity=".55"/>`;
+      g += `<circle cx="${sx(r.min)}" cy="${y}" r="8" fill="#0b0f1a" stroke="${r.color}" stroke-width="3"/>`;
+      g += `<circle cx="${sx(r.max)}" cy="${y}" r="9" fill="${r.color}"/>`;
+      g += `<text x="${sx(r.min)}" y="${y - 14}" fill="${MUTE}" font-size="12" text-anchor="middle">${esc(r.minLab)}</text>`;
+      g += `<text x="${sx(r.max)}" y="${y - 14}" fill="${INK}" font-size="12" text-anchor="middle">${esc(r.maxLab)}</text>`;
+      g += `<text x="${x1 + 20}" y="${y + 6}" fill="${r.color}" font-size="18" font-weight="700">${esc(r.note)}</text>`;
+    });
+    return g + '</svg>';
+  }
+
+  function renderCharts(d) {
+    const C = { posts: '#45d9ff', comments: '#f0c65a', sept: '#ff6b5a', six: '#b88cff' };
+    const six = d.six_months || {};
+
+    // 1. Дописи vs коментарі за сабреддитами (травень–жовтень)
+    const sm6 = six.subreddits || [];
+    const P6 = sm6.reduce((a, x) => a + x.posts, 0), K6 = sm6.reduce((a, x) => a + x.comments, 0);
+    card('chartPosts', 'r/sportsbetting пише дописи, r/sportsbook сперечається',
+      `Частка ${fmt(P6)} дописів і ${fmt(K6)} коментарів травня–жовтня 2024 у семи сабреддитах`,
+      'Джерело: звіт 3_9, рис. 5–6 (точні назви сабреддитів). Коментарів за 22–30 вересня у файлі немає.',
+      [{ name: 'Частка дописів', color: C.posts }, { name: 'Частка коментарів', color: C.comments }],
+      hbars(sm6.map((x) => ({ label: x.name, values: [100 * x.posts / P6, 100 * x.comments / K6] })),
+        [{ color: C.posts }, { color: C.comments }], { max: 80, unit: '%', dec: 1, aria: 'Частки дописів і коментарів за сабреддитами' }));
+
+    // 2. Ритм доби: найтихіша і найактивніша година
+    const hr = d.hourly.map((h) => ({ label: h.label, min: h.min_share, max: h.peak_share,
+      minLab: h.min_hour, maxLab: h.peak_hour, color: COLORS[h.key], note: `${fmt(h.swing, 1)}×` }));
+    card('chartClock', 'Ставки живуть увечері, відновлення пише цілодобово',
+      'Частка коментарів у найтихішу (порожнє коло) і найактивнішу (заповнене) годину доби, східний час США; праворуч - у скільки разів пік більший за мінімум',
+      'Джерело: звіт 4_9, табл. 6 (вересень 2024). Пунктир - 4,17%, якби коментарі йшли рівномірно.',
+      null, dumbbell(hr, { max: 8, ref: 100 / 24, refLabel: 'рівномірно', aria: 'Розмах добової активності за типами спільнот' }));
+
+    // 3. Час до першої відповіді
+    const r = d.replies, rm = six.reply_median || {};
+    const rep = [
+      { label: 'Спортивні ставки', values: [rm.sports] },
+      { label: 'Відновлення', values: [rm.recovery] },
+      { label: 'Казино / слоти', values: [rm.casino] }];
+    card('chartReply', 'У ставках відповідають за 12 хвилин, у казино - за понад годину',
+      'Медіанний час до першої відповіді іншого акаунта, травень–жовтень 2024, хвилини',
+      `Джерело: звіт 3_9 і звіт 4_9, табл. 10. Перевірка на повному вересні дає той самий порядок: ${r.sports.median_minutes} хв у ставках, ${r.recovery.median_minutes} хв у відновленні.`,
+      null, hbars(rep, [{ color: C.six }], { max: 80, unit: ' хв', dec: 0, aria: 'Медіанний час до першої відповіді' }));
+
+    // 4. Концентрація: хто пише записи
+    const c6 = six.concentration || {};
+    const conc = [{ label: 'Травень–жовтень', parts: [c6.top1, c6.top10 - c6.top1, 100 - c6.top10] }];
+    card('chartConc', '10% найактивніших авторів пишуть 72% усіх записів',
+      'Частка всіх записів, яку пишуть найактивніші автори',
+      `Джерело: звіт 3_9 (${fmt(six.authors)} авторів, травень–жовтень). ${fmt(c6.one_record, 1)}% авторів мають лише один запис.`,
+      [{ name: 'Топ-1% авторів', color: '#ff4d6a' }, { name: 'Наступні 9%', color: '#f0c65a' }, { name: 'Решта 90%', color: '#3a4560' }],
+      stack100(conc, [{ color: '#ff4d6a', ink: '#fff' }, { color: '#f0c65a' }, { color: '#3a4560', ink: '#f7f1e1' }], 'Концентрація записів серед авторів'));
+
+    // 5. Шість місяців: дописи vs коментарі за типами
+    if (six.types) {
+      const t6 = six.types.filter((t) => t.posts > 5000).map((t) => ({ label: t.label, values: [100 * t.posts / six.posts, 100 * t.comments / six.comments] }));
+      card('chartSix', 'За пів року спортивні ставки - майже половина дописів і 60% коментарів',
+        `Частка ${fmt(six.posts)} дописів і ${fmt(six.comments)} коментарів травня–жовтня 2024 за типами спільнот`,
+        'Джерело: звіт 3_9, рис. 4 (після прибирання 23 сторонніх спільнот). Коментарі за 22–30 вересня відсутні.',
+        [{ name: 'Частка дописів', color: C.posts }, { name: 'Частка коментарів', color: C.comments }],
+        hbars(t6, [{ color: C.posts }, { color: C.comments }], { max: 80, unit: '%', labelW: 230, aria: 'Частки дописів і коментарів за типами, шість місяців' }));
+    }
+
+    // 7. Нові й ті, що повертаються, за місяцями
+    if (six.monthly_authors) {
+      card('chartMonths', 'Щомісяця майже половина авторів - нові',
+        'Автори за місяцем: уперше помічені в даних і ті, що вже писали раніше',
+        'Джерело: звіт 3_9, рис. 15. У травні всі автори «нові» за побудовою: вікно починається 1 травня.',
+        [{ name: 'Нові', color: '#45d9ff' }, { name: 'Повернулися', color: '#f0c65a' }],
+        hbars(six.monthly_authors.map((m) => ({ label: m.month, values: [m.new, m.returning || null] })),
+          [{ color: '#45d9ff' }, { color: '#f0c65a' }], { max: 40000, dec: 0, labelW: 150, aria: 'Нові та повторні автори за місяцями' }));
+    }
+
+    // 6. Валідація правила
+    const v = d.harm.validation.map((x) => ({ label: x.stratum, values: [100 * x.precision, 100 * x.recall] }));
+    card('chartVal', 'Правило влучне у відновленні, але знаходить лише половину',
+      'Точність і повнота правила за ключовими словами на 300 дописах, розмічених вручну, %',
+      'Джерело: звіт 4_9, табл. 8.',
+      [{ name: 'Точність', color: '#9fd3c7' }, { name: 'Повнота', color: '#c3a6e0' }],
+      hbars(v, [{ color: '#9fd3c7' }, { color: '#c3a6e0' }], { max: 100, unit: '%', dec: 0, labelW: 210, aria: 'Точність і повнота правила' }));
+  }
+
   /* ---------------- rules & footer ---------------- */
   function renderRules(d) {
     d.limitations.forEach((t, i) => $('rulesList').append(el('li', { 'data-n': String(i + 1).padStart(2, '0') }, esc(t))));
@@ -387,6 +554,7 @@
     renderHarm(d);
     renderRules(d);
     renderFuture(d);
+    renderCharts(d);
     initReveal();
   }).catch((err) => {
     document.querySelector('main').innerHTML = `<section class="section dark"><h2>Казино зачинене</h2><p class="lead">${esc(err.message)}</p></section>`;

@@ -691,7 +691,95 @@
       "top10": 72,
       "one_record": 41.2,
       "new_authors_share": "46–49%"
-    }
+    },
+    "reply_median": {
+      "sports": 12,
+      "recovery": 53,
+      "casino": 71
+    },
+    "subreddits": [
+      {
+        "name": "r/sportsbook",
+        "type": "sports",
+        "posts": 12714,
+        "comments": 475495,
+        "authors": 35288
+      },
+      {
+        "name": "r/sportsbetting",
+        "type": "sports",
+        "posts": 69631,
+        "comments": 280287,
+        "authors": 36034
+      },
+      {
+        "name": "r/poker",
+        "type": "poker",
+        "posts": 15403,
+        "comments": 271106,
+        "authors": 28090
+      },
+      {
+        "name": "r/gambling",
+        "type": "general",
+        "posts": 9833,
+        "comments": 61014,
+        "authors": 12169
+      },
+      {
+        "name": "r/problemgambling",
+        "type": "recovery",
+        "posts": 6906,
+        "comments": 32036,
+        "authors": 5208
+      },
+      {
+        "name": "r/Casino",
+        "type": "casino",
+        "posts": 3877,
+        "comments": 1231,
+        "authors": null
+      },
+      {
+        "name": "r/slots",
+        "type": "casino",
+        "posts": 284,
+        "comments": 245,
+        "authors": null
+      }
+    ],
+    "monthly_authors": [
+      {
+        "month": "Травень",
+        "new": 39159,
+        "returning": 0
+      },
+      {
+        "month": "Червень",
+        "new": 22332,
+        "returning": 15325
+      },
+      {
+        "month": "Липень",
+        "new": 18129,
+        "returning": 17509
+      },
+      {
+        "month": "Серпень",
+        "new": 17543,
+        "returning": 19229
+      },
+      {
+        "month": "Вересень",
+        "new": 15096,
+        "returning": 17682
+      },
+      {
+        "month": "Жовтень",
+        "new": 22080,
+        "returning": 23267
+      }
+    ]
   },
   "future": [
     {
