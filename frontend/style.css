@@ -273,7 +273,7 @@ table.pay.plain td { border-top-color: #333846; }
 
 
 /* ---------- future work ---------- */
-.future { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.future { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 20px; }
 .bet { position: relative; background: rgba(0,0,0,.35); border: 2px solid var(--gold); border-radius: var(--radius); padding: 24px 20px 20px; transition: transform .3s, box-shadow .3s; }
 .bet:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(240,198,90,.3); }
 .bet-chip { position: absolute; top: -18px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--red); border: 4px dashed rgba(255,255,255,.85); color: #fff; font-family: var(--display); font-size: 14px; display: flex; align-items: center; justify-content: center; }
