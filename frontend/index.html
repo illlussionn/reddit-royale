@@ -3,172 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reddit Royale - Ставки йдуть за календарем NFL, відновлення - ні</title>
-<meta name="claude:search" content="Сайт у стилі казино з результатами дослідження спільнот про азартні ігри на Reddit. Відвідувач смикає важіль ігрового автомата, щоб отримати висновок, перевертає гральні карти з доказами й гортає неонове табло, стопки фішок і теплову карту. Темне зелене сукно, золото й неон, як у лендингу казино або інфографіці.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%B0%3C/text%3E%3C/svg%3E">
+<title>Reddit Royale</title>
+<meta name="claude:search" content="Дослідницький сайт команди 9 про дві спільноти Reddit навколо азартних ігор: спортивні ставки й відновлення. Читач проходить шлях від дослідницьких питань через дані й методи до шести розділів результатів із графіками, обмежень і висновків. Спокійний звіт на білому фоні з зеленим і золотим акцентом, схожий на сторінку аналітичного звіту чи газетної графіки.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="bulbs" aria-hidden="true"></div>
-  <p class="neon-sign" aria-label="Reddit Royale">REDDIT <span>ROYALE</span></p>
-  <h1 id="title">Ставки йдуть за календарем NFL, відновлення - ні</h1>
-  <p class="subtitle" id="subtitle"></p>
-  <div class="chips" id="chips"></div>
-  <p class="team" id="team"></p>
-  <a class="btn-gold" href="#slots">До автомата</a>
+<header class="band top">
+  <div class="wrap">
+    <p class="brand">Reddit Royale <span>Команда 9 · Обчислювальне суспільствознавство, НаУКМА</span></p>
+    <h1>Ставки йдуть за календарем NFL, відновлення - ні</h1>
+    <p class="lead">Ми порівняли, як на Reddit пишуть люди, що роблять спортивні ставки, і люди, що намагаються кинути гемблінг. Тема одна, але аудиторії дві: вони майже не перетинаються, пишуть у різний час і по-різному.</p>
+    <div class="figures" id="figures"></div>
+    <p class="data-line">Дані: <b>1 460 569</b> дописів і коментарів за травень–жовтень 2024 (звіт лаб 3); статистичні тести на повному вересні 2024, <b>229 258</b> записів (звіт 4_9). Автори: Поліна Губанова, Георгій Зубенко.</p>
+  </div>
 </header>
+
+<nav class="toc" aria-label="Зміст">
+  <div class="wrap">
+    <a href="#questions">Питання</a>
+    <a href="#data">Дані й методи</a>
+    <a href="#r1">1. Неділя</a>
+    <a href="#r2">2. Години</a>
+    <a href="#r3">3. Відповіді</a>
+    <a href="#r4">4. Аудиторії</a>
+    <a href="#r5">5. Шкода</a>
+    <a href="#r6">6. Пів року</a>
+    <a href="#limits">Обмеження</a>
+    <a href="#conclusions">Висновки</a>
+  </div>
+</nav>
 
 <main>
 
-<!-- ============ SLOT MACHINE ============ -->
-<section id="slots" class="section felt">
-  <p class="eyebrow">Автомат інсайтів</p>
-  <h2>Смикніть важіль - отримайте висновок</h2>
-  <div class="slot-wrap">
-    <div class="cabinet">
-      <div class="cabinet-top">JACKPOT · 5 ІНСАЙТІВ</div>
-      <div class="reels" id="reels">
-        <div class="reel"><div class="strip"></div></div>
-        <div class="reel"><div class="strip"></div></div>
-        <div class="reel"><div class="strip"></div></div>
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Шість дослідницьких питань і короткі відповіді</h2>
+    <p class="intro">Кожне питання має свій розділ результатів нижче. Тут коротко, що ми знайшли.</p>
+    <div class="scroll"><table class="qa stack" id="qaTable"></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="wrap">
+    <h2>Дані й методи</h2>
+    <div class="two">
+      <div>
+        <h3>Два рівні даних</h3>
+        <div class="scroll"><table class="plain" id="levelsTable"></table></div>
+        <p class="note">Старий файл коментарів за вересень обривався 21 числа й губив 31,9% коментарів. Тому точні тести зроблено на повному вересні, а пів року показує, чи картина тримається.</p>
+        <h3>Сім сабреддитів, п'ять типів спільнот</h3>
+        <ul class="types" id="typesList"></ul>
       </div>
-      <button class="spin-btn" id="spinBtn">КРУТИТИ</button>
-    </div>
-    <button class="lever" id="lever" aria-label="Смикнути важіль"><span class="knob"></span><span class="stick"></span></button>
-    <div class="win-panel" id="winPanel" aria-live="polite">
-      <p class="win-empty">Автомат чекає. Кожен виграш - один із п’яти висновків звіту з доказами.</p>
+      <div>
+        <h3>Як очищали дані</h3>
+        <ol class="steps">
+          <li><b>Повні файли.</b> Замість обрізаного файлу коментарів завантажили повний вересень.</li>
+          <li><b>Лише потрібні спільноти.</b> Сабреддити відібрали за точною назвою; у даних лаб 3 прибрали 23 сторонні спільноти.</li>
+          <li><b>Час.</b> Час переведено з UTC у східний час США (ET), бо аудиторія переважно американська; для днів тижня взято повні дні 1–29 вересня.</li>
+          <li><b>Боти.</b> AutoModerator і видалені акаунти виключено з підрахунків авторів і відповідей. Бота sbpotdbot (27% дописів r/sportsbook) залишено, позначено й перевірено.</li>
+          <li><b>Тексти.</b> Текст видаленого допису вважається відсутнім; шаблони (той самий текст понад 5 разів) позначено.</li>
+        </ol>
+        <h3>Методи</h3>
+        <div class="scroll"><table class="plain" id="methodsTable"></table></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CARDS ============ -->
-<section id="cards" class="section dark">
-  <p class="eyebrow">Карти на стіл</p>
-  <h2>П’ять висновків - п’ять карт</h2>
-  <p class="lead">Натисніть на карту, щоб перевернути її й побачити докази.</p>
-  <div class="hand" id="hand"></div>
+<section class="band" id="r1">
+  <div class="wrap">
+    <p class="kicker">Результат 1 · Календар</p>
+    <h2>У неділю ставки пишуть на 30% більше, а решта спільнот - менше</h2>
+    <div class="two">
+      <div class="text">
+        <p>Матчі NFL граються переважно в неділю, а сезон 2024 стартував 5 вересня. Якщо розмови про ставки йдуть за календарем матчів, неділя має виділятися саме у ставках.</p>
+        <p>Так і є: на повному вересні коментарів у спортивних ставках у неділю в 1,30 раза більше, ніж в інші дні. Усі інші спільноти разом у неділю навпаки тихіші (0,88), тож це не просто ефект вихідних.</p>
+        <h4>Як перевірили</h4>
+        <ul class="checks">
+          <li>20 000 разів обрали випадкові 5 днів як «псевдонеділі»: такий ефект випадково трапився лише у 0,3% (p = 0,003; з поправкою Бонферроні 0,016).</li>
+          <li>Без 20 найактивніших акаунтів - те саме 1,30; лише неділі сезону NFL - 1,38.</li>
+          <li>Ставки проти контролю: 1,47 (95% ДІ 1,27–1,69).</li>
+        </ul>
+      </div>
+      <figure class="panel">
+        <figcaption>Коментарі в неділю, поділені на коментарі в інший день, вересень 2024. Точка - оцінка, лінія - 95% довірчий інтервал.</figcaption>
+        <div class="fig" id="figSunday"></div>
+        <p class="src">Джерело: звіт 4_9, блоковий бутстреп за днями (5 неділь проти 24 інших днів).</p>
+      </figure>
+    </div>
+    <figure class="panel wide">
+      <figcaption><b>За пів року:</b> літні неділі - серед найтихіших днів, неділі сезону NFL - серед найгучніших. Дні з найбільшим відхиленням кількості коментарів від звичайного рівня (z-оцінка відносно 28-денної медіани).</figcaption>
+      <div id="figDays"></div>
+      <p class="src">Джерело: звіт 3_9, рис. 29. 21–30 вересня виключено: у файлі лаб 3 немає коментарів за ці дні.</p>
+    </figure>
+  </div>
 </section>
 
-<!-- ============ SUNDAY BOARD ============ -->
-<section id="sunday" class="section felt">
-  <p class="eyebrow">Табло коефіцієнтів · травень–жовтень 2024</p>
-  <h2>Неділя: коментарі в неділю / в інші дні</h2>
-  <div class="chart-card" id="chartSundays"></div>
-  <h3>Перевірка на повному вересні</h3>
-  <p class="lead">Точка - оцінка, вуса - 95% довірчий інтервал (блоковий бутстреп за днями). Лінія 1,0 - «неділя як усі дні».</p>
-  <div class="board" id="sundayBoard"></div>
-  <p class="note">Вересень 2024: 5 неділь проти 24 інших днів, дні за східним часом США. Для покеру інтервал у звіті не наведено.</p>
+<section class="band alt" id="r2">
+  <div class="wrap">
+    <p class="kicker">Результат 2 · Години доби</p>
+    <h2>Ставки живуть увечері, відновлення пише рівніше протягом доби</h2>
+    <div class="two">
+      <div class="text">
+        <p>У спортивних ставках пік коментарів о 21:00 за ET, коли йдуть матчі, а о 5:00 ранку майже тиша: пік приблизно в 7 разів вищий за мінімум. У відновленні різниця між найактивнішою й найтихішою годиною лише приблизно вдвічі.</p>
+        <p>Уночі, з 01:00 до 06:59, пишеться приблизно 18% коментарів відновлення і лише 9% у ставках.</p>
+        <h4>Як перевірили</h4>
+        <ul class="checks">
+          <li>Повний вересень: 20,0% проти 8,4% уночі, різниця 11,6 в.п. (95% ДІ 9,6–13,7); розмах 7,7 проти 2,0.</li>
+          <li>Якби коментарі йшли рівномірно, на ніч припало б 25%: тому висновок відносний.</li>
+        </ul>
+      </div>
+      <figure class="panel">
+        <figcaption>Частка коментарів у найтихішу (порожнє коло) і найактивнішу (заповнене) годину, травень–жовтень 2024, час ET. Праворуч - у скільки разів пік більший за мінімум.</figcaption>
+        <div class="fig" id="figHours"></div>
+        <p class="src">Джерело: звіт 3_9, рис. 9; значення зчитано з графіка, години UTC переведено в ET. Пунктир - 4,17%, рівномірний розподіл.</p>
+      </figure>
+    </div>
+    <div class="panel wide">
+      <h4 class="ptitle">Частка коментарів уночі (01:00–06:59 ET), травень–жовтень 2024</h4>
+      <div id="figNight"></div>
+      <p class="src">Рівномірний розподіл дав би 25%. Значення приблизні (≈), зчитані з графіка звіту 3_9.</p>
+    </div>
+  </div>
 </section>
 
-<!-- ============ NIGHT ============ -->
-<section id="night" class="section dark">
-  <p class="eyebrow">Нічна зміна · травень–жовтень 2024</p>
-  <h2>Хто пише, коли казино спить</h2>
-  <p class="lead" id="nightLead"></p>
-  <div class="stacks" id="stacks"></div>
-  <div class="chart-card" id="chartClock"></div>
-  <div class="table-wrap"><table class="pay" id="hourlyTable"></table></div>
-  <p class="note" id="nightNote"></p>
+<section class="band" id="r3">
+  <div class="wrap">
+    <p class="kicker">Результат 3 · Відповіді й дописи</p>
+    <h2>Відновлення пише довгі історії і майже завжди отримує відповідь</h2>
+    <div class="two">
+      <div class="text">
+        <p>Дописи відновлення - це особисті історії: текст є майже в кожному, і типовий допис займає абзац. У ставках половина дописів без тексту, а типовий - один рядок, зазвичай прогноз.</p>
+        <p>У ставках відповідають швидше, але не всім: відповідь отримує лише половина дописів. У відновленні відповідь приходить повільніше, зате майже кожному.</p>
+        <div class="scroll"><table class="plain compare" id="replyTable"></table></div>
+        <h4>Як перевірили</h4>
+        <ul class="checks">
+          <li>Різниця у відповідях 29,2 в.п. (95% ДІ 26,1–32,2), відношення шансів 3,86.</li>
+          <li>Кожен спортивний сабреддит окремо (65,4% і 48,3%) нижчий за відновлення, тож парадоксу Сімпсона немає.</li>
+          <li>Відповіддю вважається коментар іншого акаунта: не автора, не бота й не видаленого.</li>
+        </ul>
+      </div>
+      <figure class="panel">
+        <figcaption>Медіанний час до першої відповіді іншого акаунта, травень–жовтень 2024, хвилини.</figcaption>
+        <div id="figReply"></div>
+        <p class="src">Джерело: звіт 3_9, рис. 27. На повному вересні порядок той самий: 14 хв у ставках, 29 хв у відновленні.</p>
+        <h4 class="ptitle sp">Медіанна довжина тексту допису, символів</h4>
+        <div id="figLength"></div>
+        <p class="src">Джерело: звіт 3_9, травень–жовтень 2024.</p>
+      </figure>
+    </div>
+  </div>
 </section>
 
-<!-- ============ REPLIES ============ -->
-<section id="replies" class="section felt">
-  <p class="eyebrow">Джекпот уваги · травень–жовтень 2024</p>
-  <h2>Відновлення пише історії, ставки пишуть рядок</h2>
-  <div class="jackpots" id="jackpots"></div>
-  <div class="chart-card" id="chartReply"></div>
-  <p class="note" id="repliesNote"></p>
+<section class="band alt" id="r4">
+  <div class="wrap">
+    <p class="kicker">Результат 4 · Аудиторії</p>
+    <h2>Дві аудиторії майже не перетинаються, а пише переважно невелике ядро</h2>
+    <div class="two">
+      <div class="text">
+        <p>97,3% авторів пишуть лише в одному типі спільнот. Якби люди обирали спільноти навмання, таких було б лише 60,7%. Автор зі ставок пише у відновленні приблизно в 7 разів рідше, ніж випадково (ліфт 0,15).</p>
+        <p>Зв'язки є лише всередині однієї теми. З авторів r/problemgambling у r/gambling писали 10%, а у двох спортивних сабреддитах лише 4–5%.</p>
+        <h4>Як перевірили</h4>
+        <ul class="checks">
+          <li>Нуль-модель: 200 разів перемішали мітки типів між записами (60,4–61,0%).</li>
+          <li>Ліфт = імовірність писати в типі B серед авторів типу A, поділена на загальну імовірність писати в типі B; 1 = як випадково.</li>
+        </ul>
+      </div>
+      <figure class="panel">
+        <figcaption>Куди ще пишуть автори r/problemgambling: частка з 5 208 авторів, травень–жовтень 2024.</figcaption>
+        <div id="figOverlap"></div>
+        <p class="src">Джерело: звіт 3_9, рис. 16.</p>
+      </figure>
+    </div>
+    <div class="panel wide">
+      <h4 class="ptitle">Хто пише записи: частка всіх записів за групами авторів, травень–жовтень 2024</h4>
+      <div id="figConc"></div>
+      <p class="src">134 339 авторів; 41,2% з них мають лише один запис. На повному вересні форма та сама: топ-1% пишуть 24,6%, топ-10% - 62,3%. Тому всі тести ми повторювали без 20 найактивніших акаунтів.</p>
+      <details>
+        <summary>Повна таблиця перетину 10 найбільших сабреддитів</summary>
+        <p class="note">Частка авторів сабреддиту в рядку, які писали також у сабреддиті в стовпці. Таблиця несиметрична, бо відсоток рахується від розміру сабреддиту в рядку.</p>
+        <div class="scroll"><table class="heat" id="heatTable"></table></div>
+      </details>
+    </div>
+  </div>
 </section>
 
-<!-- ============ OVERLAP ============ -->
-<section id="overlap" class="section dark">
-  <p class="eyebrow">Зали не перетинаються · травень–жовтень 2024</p>
-  <h2>Хто ходить до сусіднього залу</h2>
-  <p class="lead">Яка частка авторів сабреддиту в рядку писала також у сабреддиті в стовпці. Під назвою - кількість авторів за пів року. Найсильніші зв'язки - всередині однієї теми; лише 4–5% авторів r/problemgambling писали у спортивних ставках.</p>
-  <div class="heat" id="heat"></div>
-  <p class="note" style="margin-top:-20px">Джерело: звіт 3_9, рис. 16 (10 найбільших сабреддитів). Перевірка на вересні (звіт 4_9): ліфт перетину ставок і відновлення 0,15, тобто в 6–7 разів менше, ніж за випадковості.</p>
-  <div class="chart-card" id="chartConc"></div>
-  <div class="chips small" id="concChips"></div>
+<section class="band" id="r5">
+  <div class="wrap">
+    <p class="kicker">Результат 5 · Шкода від гемблінгу</p>
+    <h2>Про шкоду від гемблінгу пишуть майже лише у відновленні</h2>
+    <div class="two">
+      <div class="text">
+        <p>У спільнотах відновлення люди пишуть про борги, зриви й родину. У спортивних ставках цих слів майже немає, і так усі шість місяців. Дописи відновлення також найсумніші за тоном.</p>
+        <p>Слово ще не означає шкоду, тому на вибірці з вересня ми оцінили точніше: скільки дописів прямо описують шкоду (нижче).</p>
+        <figure class="panel">
+          <figcaption>Частка дописів із негативним тоном (модель VADER, оцінка нижче -0,05), травень–жовтень 2024, %.</figcaption>
+          <div id="figTone"></div>
+          <p class="src">Джерело: звіт 3_9, рис. 19. VADER - словникова модель для звичайної англійської, сленг ставок вона може читати неточно.</p>
+        </figure>
+      </div>
+      <figure class="panel">
+        <figcaption>Частка дописів, у яких трапляється слово, травень–жовтень 2024, %.</figcaption>
+        <div class="legend"><span><i class="sw rec"></i>Відновлення</span><span><i class="sw sp"></i>Спортивні ставки</span></div>
+        <div id="figWords"></div>
+        <p class="src">Джерело: звіт 3_9, рис. 23 (значення зчитано з графіка). Простий підрахунок слів без перевірки змісту.</p>
+      </figure>
+    </div>
+    <div class="panel wide">
+      <h4 class="ptitle">Скільки дописів прямо описують шкоду, вересень 2024</h4>
+      <div class="two">
+        <div>
+          <div class="harm" id="harmFigs"></div>
+          <h4>Як ми це порахували</h4>
+          <ol class="steps small">
+            <li><b>Правило за ключовими словами:</b> близько 20 груп фраз (зрив, залежність, борги, самовиключення, «відігратися»). Воно позначило 678 із 22 652 дописів вересня.</li>
+            <li><b>Перевірка на вибірці:</b> 300 дописів; ШІ-модель за нашою письмовою інструкцією позначила кожен - є опис шкоди чи немає.</li>
+            <li><b>Порівняння:</b> мітки порівняли з правилом і перерахували частки для кожного типу спільнот.</li>
+          </ol>
+        </div>
+        <div>
+          <h4 class="ptitle">Наскільки добре працює правило</h4>
+          <div id="figValid"></div>
+          <p class="src">Джерело: звіт 4_9, табл. 8. Правило знаходить лише половину дописів зі шкодою, тому справжня частка вища, ніж показує саме правило.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ PAY TABLE ============ -->
-<section id="paytable" class="section felt">
-  <p class="eyebrow">Таблиця виплат · травень–жовтень 2024</p>
-  <h2>Сім сабреддитів, п’ять залів</h2>
-  <div class="chart-card" id="chartPosts"></div>
-  <div class="table-wrap"><table class="pay" id="commTable"></table></div>
-  <h3>Частка видалених дописів</h3>
-  <p class="note" style="margin-top:-8px">Хто й що видалив, у даних є лише для вересня 2024, тому ця смуга - за вересень.</p>
-  <div class="bars" id="removedBars"></div>
+<section class="band alt" id="r6">
+  <div class="wrap">
+    <p class="kicker">Результат 6 · Пів року</p>
+    <h2>За пів року ставки ростуть разом із сезоном NFL, відновлення - без сезону</h2>
+    <div class="two">
+      <figure class="panel">
+        <figcaption>Частка дописів і коментарів за типами спільнот, травень–жовтень 2024 (188 353 дописи, 1 272 216 коментарів).</figcaption>
+        <div class="legend"><span><i class="sw a"></i>Дописи</span><span><i class="sw b"></i>Коментарі</span></div>
+        <div id="figShare"></div>
+        <p class="src">Джерело: звіт 3_9, рис. 4; ще 1,4% дописів - сторінки профілів користувачів.</p>
+      </figure>
+      <figure class="panel">
+        <figcaption>Автори щомісяця: нові й ті, що вже писали раніше, травень–жовтень 2024.</figcaption>
+        <div class="legend"><span><i class="sw new"></i>Нові</span><span><i class="sw ret"></i>Повернулися</span></div>
+        <div id="figMonths"></div>
+        <p class="src">Джерело: звіт 3_9. У травні всі «нові», бо дані починаються 1 травня. З липня нових щомісяця 46–49%.</p>
+      </figure>
+    </div>
+    <div class="panel wide">
+      <h4 class="ptitle">Що змінювалося за пів року</h4>
+      <div class="scroll"><table class="plain" id="seasonTable"></table></div>
+    </div>
+    <div class="panel wide">
+      <h4 class="ptitle">Чи тримаються вересневі висновки на шести місяцях</h4>
+      <div class="scroll"><table class="plain stack" id="replTable"></table></div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ SIX MONTHS (lab 3) ============ -->
-<section id="sixmonths" class="section dark">
-  <p class="eyebrow">Шість місяців · травень–жовтень 2024</p>
-  <h2>За пів року в кожного залу свій сезон</h2>
-  <p class="lead" id="sixLead"></p>
-  <div class="chart-card" id="chartSix"></div>
-  <div class="table-wrap"><table class="pay" id="sixTypes"></table></div>
-  <div class="chart-card" id="chartMonths"></div>
-  <h3>Що змінилося за пів року</h3>
-  <ul class="rules" id="sixSeason"></ul>
-  <h3>Коли пишуть: дні тижня</h3>
-  <div class="bars" id="sixWeekday"></div>
-  <p class="note" id="sixWeekdayNote"></p>
-  <h3>Які дописи в кожному залі</h3>
-  <div class="table-wrap"><table class="pay" id="sixPosts"></table></div>
-  <h3>Чи тримаються вересневі висновки на шести місяцях</h3>
-  <div class="table-wrap"><table class="pay" id="sixRepl"></table></div>
-  <p class="note">Години у лаб 3 - за UTC, у тестах - за східним часом США, тому порівнюємо напрямок і порядок величин, а не точні значення.</p>
-  <div class="chips small" id="sixChips" style="margin-top:40px"></div>
-</section>
-
-<!-- ============ HARM (quiet) ============ -->
-<section id="harm" class="section quiet">
-  <p class="eyebrow quiet-eyebrow">Тут не грають · травень–жовтень 2024</p>
-  <h2>Розкриття шкоди від гемблінгу</h2>
-  <p class="lead">У спільнотах відновлення люди пишуть про борги, зриви й родину. У ставках цих слів майже немає. Так було всі шість місяців.</p>
-  <div class="chart-card quiet-card" id="chartWords"></div>
-  <div class="chart-card quiet-card" id="chartTone"></div>
-  <h3>Скільки дописів прямо описують шкоду</h3>
-  <p class="lead">Частка дописів, у яких людина описує шкоду від гемблінгу: зриви, борги, втрату контролю. Цю точну оцінку ми рахували на вибірці з вересня 2024, бо для неї кожен допис треба окремо позначити.</p>
-  <div class="harm-grid" id="harmGrid"></div>
-  <h3>Як ми це порахували</h3>
-  <ol class="harm-steps">
-    <li><b>Правило за ключовими словами.</b> Близько двадцяти груп фраз: зрив, залежність, борги, втрачені заощадження, самовиключення, «відігратися». Правило позначило 678 із 22 652 дописів вересня.</li>
-    <li><b>Перевірка на вибірці.</b> Ми взяли 300 випадкових дописів. ШІ-модель за нашою письмовою інструкцією позначила кожен: є в ньому опис шкоди чи немає.</li>
-    <li><b>Порівняння.</b> Ці мітки ми порівняли з правилом і перерахували частки для кожного типу спільнот.</li>
-  </ol>
-  <div class="chart-card quiet-card" id="chartVal"></div>
-</section>
-
-<!-- ============ HOUSE RULES ============ -->
-<section id="rules" class="section dark">
-  <p class="eyebrow">Правила закладу</p>
-  <h2>Що ці дані можуть і чого не можуть сказати</h2>
-  <ul class="rules" id="rulesList"></ul>
-</section>
-
-<!-- ============ FUTURE ============ -->
-<section id="future" class="section felt">
-  <p class="eyebrow">Наступна роздача</p>
-  <h2>Як покращити проєкт</h2>
-  <p class="lead">Що ми зробили б далі, щоб висновки стали сильнішими.</p>
-  <div class="future" id="futureList"></div>
+<section class="band" id="limits">
+  <div class="wrap two">
+    <div>
+      <h2>Обмеження</h2>
+      <ul class="checks">
+        <li><b>Години за часом США.</b> Часового поясу автора Reddit не показує, тому «ніч» для частини людей може бути ранком.</li>
+        <li><b>Лише Reddit і лише ті, хто пише.</b> Людей, які тільки читають, не видно; аудиторія Reddit не схожа на все населення.</li>
+        <li><b>Спостережне дослідження.</b> Ми бачимо зв'язки, але не доводимо причин.</li>
+        <li><b>Точні тести на одному місяці.</b> Вересень - старт сезону NFL; пів року показує напрямок, а не точні числа.</li>
+        <li><b>Відновлення в тестах - один сабреддит</b> (r/problemgambling), а мітки шкоди ставив один анотатор, ШІ-модель.</li>
+      </ul>
+    </div>
+    <div id="conclusions">
+      <h2>Висновки</h2>
+      <ol class="steps" id="conclList"></ol>
+      <h3>Що робити далі</h3>
+      <ul class="checks" id="futureList"></ul>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  <p class="neon-small">У казино виграє заклад. У дослідженні - перевірка.</p>
-  <p id="footerMeta"></p>
-  <p class="links"><a id="repoLink" href="#" target="_blank" rel="noopener">Репозиторій GitHub</a> · <a id="dataLink" href="#" target="_blank" rel="noopener">Датасет</a></p>
-  <p class="help">Якщо азартні ігри стали для вас проблемою - звернення по допомогу працює. Поговоріть із близькими або фахівцем.</p>
+<footer class="band foot">
+  <div class="wrap">
+    <p><b>Reddit Royale</b> · Команда 9: Поліна Губанова, Георгій Зубенко · Викладач: Андрій Курочкін</p>
+    <p>Джерела: звіт лаб 3 (3_9, травень–жовтень 2024), фінальний звіт 4_9 (вересень 2024), архів Pushshift. <a id="repoLink" href="https://github.com/illlussionn/H2_team_9">Код на GitHub</a> · <a id="dataLink" href="https://drive.google.com/drive/folders/1n7J9kGZe72Zn0EKWYVUor6v2gV3BteAj">Очищені дані</a></p>
+  </div>
 </footer>
 
 <script src="data.js"></script>
