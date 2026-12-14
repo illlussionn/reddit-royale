@@ -184,8 +184,6 @@
     $('conclList').innerHTML = concl.map((c) => `<li>${c}</li>`).join('');
     $('conclList').insertAdjacentHTML('afterend', `<p><b>Практично:</b> людей, яким потрібна підтримка, варто шукати не у спільнотах ставок і не лише ввечері.</p>`);
     $('futureList').innerHTML = (d.future || []).map((f) => `<li><b>${esc(f.title)}.</b> ${esc(f.text)}</li>`).join('');
-    if (d.meta?.repo) $('repoLink').href = d.meta.repo;
-    if (d.meta?.dataset) $('dataLink').href = d.meta.dataset;
   }
 
   if (window.REPORT_DATA) start(window.REPORT_DATA);
