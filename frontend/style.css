@@ -165,3 +165,8 @@ th,td{padding:6px 4px}
 .qrbox span{font-size:14px;line-height:1.4}
 .qrbox b{display:block;font-size:16px;margin-bottom:4px}
 @media (max-width:600px){.footgrid{grid-template-columns:minmax(0,1fr)}.qrbox{flex-direction:column;align-items:flex-start}}
+.qrs{display:flex;gap:16px;flex-wrap:wrap}
+.qrs .qrbox{flex-direction:column;align-items:flex-start;width:210px;padding:14px 14px 12px}
+.qrs .qr{width:150px;height:150px}
+.qrs .qrbox span{font-size:13px;overflow-wrap:anywhere}
+@media (max-width:600px){.qrs .qrbox{width:calc(50% - 8px);min-width:150px}.qrs .qr{width:100%;height:auto}}
